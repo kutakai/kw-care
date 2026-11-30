@@ -805,7 +805,7 @@ async function pWeekly() {
   $('#wseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const w = weekRange(B.today, +b.dataset.b); $('#wf').value = w.from; $('#wt').value = w.to; $('#wseg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); run(loadWeekly); };
   $('#wgo').onclick = () => run(loadWeekly);
   $('#wprint').onclick = () => window.print();
-  $('#wcopy').onclick = () => { const r = S.ctx.wr; if (!r) return; const t = weeklyText(r); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('คัดลอกแล้ว')).catch(() => Swal.fire({ title: 'คัดลอกข้อความนี้', html: '<textarea style="width:100%;height:260px">' + esc(t) + '</textarea>' })); };
+  $('#wcopy').onclick = () => { const r = S.ctx.wr; if (!r) return; const t = weeklyText(r); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast.fire({ icon: 'success', title: 'คัดลอกแล้ว' })).catch(() => Swal.fire({ title: 'คัดลอกข้อความนี้', html: '<textarea style="width:100%;height:260px">' + esc(t) + '</textarea>' })); };
   $('#wcsv').onclick = () => { const r = S.ctx.wr; if (!r) return; const G = [['ต่ำกว่า 20%', r.risk0], ['20-79%', r.risk1], ['เฝ้าระวัง', r.watch]]; const out = [['กลุ่ม', 'ห้อง', 'รหัส', 'ชื่อ-สกุล', 'เวลาเรียน(%)', 'ขาด', 'ลา', 'หนีเรียน']]; G.forEach(g => g[1].forEach(x => out.push([g[0], x.class, x.id, x.name, x.rate, x.A, x.L, x.T]))); csvDown('weekly-risk.csv', out); };
   await loadWeekly();
 }
@@ -939,6 +939,9 @@ async function pSetup() {
   <div class="card" style="margin-bottom:14px"><h3>นักเรียนย้ายออก / ลาออก</h3>
   <small style="color:var(--mut)">ปิดบัญชีนักเรียน เอาออกจากชุมนุม และไม่นับในเช็คชื่อ (ประวัติเดิมยังเก็บไว้) · ใส่รหัสนักเรียน</small>
   <div class="bar" style="margin-top:8px"><label class="f">รหัสนักเรียน<input id="lvid" placeholder="05226" size="10"></label><button class="btn sec" id="lvgo">ปิดบัญชีนักเรียน</button></div></div>
+  ${admin ? `<div class="card" style="margin-bottom:14px"><h3>สำรองข้อมูล</h3>
+  <small style="color:var(--mut)">ดาวน์โหลดข้อมูลทั้งระบบ (นักเรียน ครู เช็คชื่อ คะแนน เกรด ชุมนุม ฯลฯ) เป็นไฟล์เดียว แนะนำให้ทำทุกสัปดาห์ แล้วเก็บไว้ใน Google Drive ส่วนตัว <b>ไฟล์นี้มีข้อมูลส่วนบุคคลและรหัสผ่านแบบเข้ารหัส อย่าส่งต่อหรือเก็บในที่สาธารณะ</b></small>
+  <div style="text-align:right;margin-top:8px"><button class="btn" id="bkgo">ดาวน์โหลดข้อมูลสำรอง</button></div></div>` : ''}
   ${admin ? `<div class="card" style="margin-bottom:14px"><h3>ตั้งค่าระบบ</h3>
   <label class="f">ห้องที่เรียนที่บ้าน (ไม่ต้องเช็คชื่อ) คั่นด้วยจุลภาค<input id="cfh" value="${esc(cfg.homeClasses.join(', '))}" style="width:100%"></label>
   <div class="bar" style="margin-top:8px"><label class="f">เสี่ยง: ขาด/หนี ตั้งแต่ (ครั้ง/30 วัน)<input id="cfa" type="number" min="1" value="${cfg.riskAbsent}" style="width:90px"></label><label class="f">เสี่ยง: ถูกหักความประพฤติ (คะแนน)<input id="cfb" type="number" min="1" value="${cfg.riskBad}" style="width:90px"></label><label class="f">ครูบันทึกย้อนหลังได้ (วัน)<input id="cfd" type="number" min="0" value="${cfg.backDays}" style="width:90px"></label></div>
@@ -966,6 +969,13 @@ async function pSetup() {
     const r = await run(() => call('ttImport', { rows: rows }));
     if (r) { toast.fire({ icon: 'success', title: 'นำเข้า ' + r.rows + ' คาบ' }); run(pSetup); }
   };
+  if (admin) $('#bkgo').onclick = () => run(async () => {
+    const d = await call('backupExport', {});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' }));
+    a.download = 'kw-care-backup-' + S.boot.today + '.json'; a.click();
+    toast.fire({ icon: 'success', title: 'ดาวน์โหลดแล้ว' });
+  });
   $('#grgo').onclick = async () => {
     const rows = $('#grx').value.split('\n').map(l => l.split(/\t|,/).map(x => x.trim())).filter(a => a.length >= 7 && a[0] && !/^(id|รหัส)/i.test(a[0]))
       .map(a => ({ id: a[0], term: a[1], code: a[2], name: a[3], credit: a[4], score: a[5], grade: a[6], attr: a[7], think: a[8], teacher: a[9] }));
@@ -1714,6 +1724,7 @@ function MOCK(a, p) {
       const hr = MK.me.homeroom ? { class: MK.me.homeroom, flag: !!MK.att[[date, 'flag', 0, MK.me.homeroom].join('|')], eve: !!MK.att[[date, 'eve', 0, MK.me.homeroom].join('|')] } : null;
       return ok({ date: date, slots: slots, homeroom: hr, clubs: wd === 2 ? [{ id: 'k1', name: 'ชุมนุมตัวอย่าง', period: 8, checked: false }] : [] });
     }
+    case 'backupExport': return ok({ at: new Date().toISOString(), tables: { Students: [['id', 'name'], ['1', 'ตัวอย่าง']] } });
     case 'weeklyReport': { const r = (n, c, i, nm, rate, A, L, T) => ({ class: c, id: i, no: n, name: nm, rate: rate, A: A, L: L, T: T, wA: 1, wL: 0, wT: 0 }); return ok({ from: p.from, to: p.to, termFrom: p.termFrom || p.from, firstData: p.from, hasTimetable: true,
       summary: { total: 354, avg: 91, below80: 2, below20: 1, watch: 1, truantTimes: 5, truantStudents: 2, truantWorstClass: 'ม.1/3', truantWorstTimes: 4, slotsExpected: 548, slotsChecked: 491, teachersTotal: 25, teachersFull: 3, days: 5, rooms: 15, roomDays: 75, morningMissing: 3, eveningMissing: 25, weekAbsent: 2 },
       risk0: [r(1, 'ม.3/1', '05099', 'ด.ญ.ตัวอย่าง หนึ่ง', 0, 29, 0, 0)], risk1: [r(2, 'ม.4/2', '05028', 'นายตัวอย่าง สอง', 70, 8, 0, 1)], watch: [r(3, 'ม.1/3', '05323', 'ด.ช.ตัวอย่าง สาม', 87.1, 2, 0, 2)], week: [r(1, 'ม.3/1', '05099', 'ด.ญ.ตัวอย่าง หนึ่ง', 0, 29, 0, 0)],

@@ -941,7 +941,7 @@ async function pSetup() {
   <div class="bar" style="margin-top:8px"><label class="f">รหัสนักเรียน<input id="lvid" placeholder="05226" size="10"></label><button class="btn sec" id="lvgo">ปิดบัญชีนักเรียน</button></div></div>
   ${admin ? `<div class="card" style="margin-bottom:14px"><h3>สำรองข้อมูล</h3>
   <small style="color:var(--mut)">ดาวน์โหลดข้อมูลทั้งระบบ (นักเรียน ครู เช็คชื่อ คะแนน เกรด ชุมนุม ฯลฯ) เป็นไฟล์เดียว แนะนำให้ทำทุกสัปดาห์ แล้วเก็บไว้ใน Google Drive ส่วนตัว <b>ไฟล์นี้มีข้อมูลส่วนบุคคลและรหัสผ่านแบบเข้ารหัส อย่าส่งต่อหรือเก็บในที่สาธารณะ</b></small>
-  <div style="text-align:right;margin-top:8px"><button class="btn" id="bkgo">ดาวน์โหลดข้อมูลสำรอง</button></div></div>` : ''}
+  <div style="text-align:right;margin-top:8px"><button class="btn" id="bkdl">ดาวน์โหลดข้อมูลสำรอง</button></div></div>` : ''}
   ${admin ? `<div class="card" style="margin-bottom:14px"><h3>ตั้งค่าระบบ</h3>
   <label class="f">ห้องที่เรียนที่บ้าน (ไม่ต้องเช็คชื่อ) คั่นด้วยจุลภาค<input id="cfh" value="${esc(cfg.homeClasses.join(', '))}" style="width:100%"></label>
   <div class="bar" style="margin-top:8px"><label class="f">เสี่ยง: ขาด/หนี ตั้งแต่ (ครั้ง/30 วัน)<input id="cfa" type="number" min="1" value="${cfg.riskAbsent}" style="width:90px"></label><label class="f">เสี่ยง: ถูกหักความประพฤติ (คะแนน)<input id="cfb" type="number" min="1" value="${cfg.riskBad}" style="width:90px"></label><label class="f">ครูบันทึกย้อนหลังได้ (วัน)<input id="cfd" type="number" min="0" value="${cfg.backDays}" style="width:90px"></label></div>
@@ -969,7 +969,7 @@ async function pSetup() {
     const r = await run(() => call('ttImport', { rows: rows }));
     if (r) { toast.fire({ icon: 'success', title: 'นำเข้า ' + r.rows + ' คาบ' }); run(pSetup); }
   };
-  if (admin) $('#bkgo').onclick = () => run(async () => {
+  if (admin) $('#bkdl').onclick = () => run(async () => {
     const d = await call('backupExport', {});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' }));
@@ -1029,7 +1029,7 @@ async function pSetup() {
   };
   $('#tggo').onclick = async () => { const t = $('#tgtok').value.trim(); if (!t) return toast.fire({ icon: 'warning', title: 'กรุณาวางโทเคนบอท' }); const r = await run(() => call('tgSetup', { token: t })); if (r) { toast.fire({ icon: 'success', title: 'เปิดใช้บอท @' + r.bot + ' แล้ว' }); run(pSetup); } };
   if ($('#tgoff')) $('#tgoff').onclick = async () => { if (await run(() => call('tgSetup', { token: '' }))) { toast.fire({ icon: 'success', title: 'ปิด Telegram แล้ว' }); run(pSetup); } };
-  $('#bkgo').onclick = async () => { const r = await run(() => call('backupRun', {})); if (r) Swal.fire({ icon: 'success', title: 'สำรองข้อมูลแล้ว', text: r.backup, confirmButtonColor: '#1e3a5f' }); };
+  if (API_URL) $('#bkgo').onclick = () => $('#bkdl').click(); else $('#bkgo').onclick = async () => { const r = await run(() => call('backupRun', {})); if (r) Swal.fire({ icon: 'success', title: 'สำรองข้อมูลแล้ว', text: r.backup, confirmButtonColor: '#1e3a5f' }); };
   $('#yrgo').onclick = async () => {
     const ok = await Swal.fire({ icon: 'warning', title: 'ปิดปีการศึกษา', html: '<div style="text-align:left;font-size:14px">ระบบจะ<b>สำรองไฟล์ก่อน</b> แล้วเลื่อนชั้นนักเรียนทุกคน (ม.6 จบการศึกษา) และ<b>ล้างข้อมูลรายปี</b> (เช็คชื่อ คะแนนพฤติกรรม คำขอ ประเมินครู ชุมนุม แบบประเมิน แจ้งเตือน) ย้อนกลับไม่ได้ นอกจากเปิดไฟล์สำรอง<br><br>พิมพ์คำว่า <b>ปิดปี</b> เพื่อยืนยัน</div>', input: 'text', showCancelButton: true, confirmButtonText: 'ปิดปี', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#b42318' });
     if (!ok.isConfirmed) return;

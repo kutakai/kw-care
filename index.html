@@ -891,7 +891,7 @@ async function pStudents() {
   <textarea id="imp" rows="4" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px" placeholder="10001&#9;นาย&#9;สมชาย ใจดี&#9;ม.5/1&#9;1&#9;ชาย"></textarea>
   <div style="text-align:right;margin-top:8px"><button class="btn" id="impgo">นำเข้า</button></div></div>` : ''}
   <div class="bar"><label class="f">ค้นหา<input id="sq" placeholder="ชื่อ รหัส หรือห้อง"></label><label class="f">ห้อง<select id="scl"><option value="">ทุกห้อง</option>${Array.from(new Set(list.map(s => s.class))).map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
-    ${canMove() ? '<span class="smv" id="smv" style="display:none"><b id="smn"></b><button class="btn sm" id="smgo">🔀 ย้ายห้องที่เลือก</button><button class="btn sec sm" id="smclr">ยกเลิกเลือก</button></span>' : ''}</div>
+    ${canMove() ? '<button class="btn sec sm" id="srn" style="align-self:flex-end">🔢 เรียงเลขที่ตามรหัส</button><span class="smv" id="smv" style="display:none"><b id="smn"></b><button class="btn sm" id="smgo">🔀 ย้ายห้องที่เลือก</button><button class="btn sec sm" id="smclr">ยกเลิกเลือก</button></span>' : ''}</div>
   <div class="card"><table><thead><tr>${canMove() ? '<th style="width:34px"><input type="checkbox" id="sall" title="เลือกทั้งหมดที่แสดง" style="width:auto"></th>' : ''}<th>รหัส</th><th>ชื่อ-สกุล</th><th>ห้อง</th><th class="num">เลขที่</th></tr></thead><tbody id="stb">
   ${list.map(s => `<tr class="click" data-prof="${esc(s.id)}" data-cls="${esc(s.class)}" data-q="${esc((s.id + s.prefix + s.name + s.class).toLowerCase())}">${canMove() ? `<td class="nopf"><input type="checkbox" class="stck" value="${esc(s.id)}" style="width:auto"></td>` : ''}<td>${esc(s.id)}</td><td>${esc(s.prefix + s.name)}</td><td>${esc(s.class)}${s.home ? ' <small class="badge sky">โครงการ</small>' : ''}</td><td class="num">${s.no}</td></tr>`).join('')}</tbody></table></div>`;
   const flt = () => { const q = $('#sq').value.trim().toLowerCase(), c = $('#scl').value; document.querySelectorAll('#stb tr').forEach(r => r.style.display = r.dataset.q.includes(q) && (!c || r.dataset.cls === c) ? '' : 'none'); };
@@ -903,6 +903,12 @@ async function pStudents() {
     document.querySelectorAll('.stck').forEach(x => x.onchange = upd);
     $('#sall').onchange = e => { document.querySelectorAll('#stb tr').forEach(r => { if (r.style.display !== 'none') r.querySelector('.stck').checked = e.target.checked; }); upd(); };
     $('#smclr').onclick = () => { document.querySelectorAll('.stck').forEach(x => x.checked = false); $('#sall').checked = false; upd(); };
+    $('#srn').onclick = async () => {
+      const c = $('#scl').value;
+      const q = await Swal.fire({ icon: 'question', title: 'เรียงเลขที่ใหม่ตามรหัสประจำตัว?', text: (c ? 'ห้อง ' + c : 'ทุกห้อง') + ' · เลขที่ 1 = รหัสน้อยที่สุดของห้อง (เลือกห้องจากช่อง "ห้อง" เพื่อทำทีละห้อง)', showCancelButton: true, confirmButtonText: 'เรียงเลขที่', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5' });
+      if (!q.isConfirmed) return;
+      const r = await run(() => call('studentRenumber', { class: c })); if (r) { toast.fire({ icon: 'success', title: r.changed ? 'เปลี่ยนเลขที่ ' + r.changed + ' คน' : 'เลขที่เรียงตามรหัสอยู่แล้ว' }); go('students'); }
+    };
     $('#smgo').onclick = () => { const by = {}; list.forEach(s => by[s.id] = s); moveDialog(sel().map(id => ({ id: id, name: by[id].prefix + by[id].name, class: by[id].class }))); };
   }
   if (admin) $('#impgo').onclick = async () => {
@@ -1768,12 +1774,12 @@ async function moveDialog(list, done) {
     html: `<div class="cform"><div class="mvl">${list.slice(0, 12).map(x => `<span>${esc(x.name)} <small>${esc(x.class)}</small></span>`).join('')}${list.length > 12 ? `<span>และอีก ${list.length - 12} คน</span>` : ''}</div>
       <label>ย้ายไปห้อง<input id="mvc" list="mvcl" placeholder="เช่น ม.2/4" autocomplete="off"><datalist id="mvcl">${all.map(c => `<option value="${esc(c)}">${home.includes(c) ? 'ห้องโครงการ 1 โรงเรียน 3 รูปแบบ' : ''}</option>`).join('')}</datalist></label>
       ${home.length ? `<div class="mvq">${home.map(c => `<button type="button" class="btn sec sm" data-mvq="${esc(c)}">${esc(c)} โครงการ</button>`).join('')}</div>` : ''}
-      ${one ? '<label>เลขที่ในห้องใหม่ (เว้นว่าง = ต่อท้าย)<input id="mvn" type="number" min="1" max="99"></label>' : '<small style="color:var(--mut)">เลขที่ในห้องใหม่จะต่อท้ายรายชื่อเดิมของห้องนั้น</small>'}
+      <small style="color:var(--mut)">เลขที่ของห้องใหม่และห้องเดิมจะเรียงใหม่ตามรหัสประจำตัวจากน้อยไปมากให้อัตโนมัติ</small>
       <small style="color:var(--mut)">ประวัติเช็คชื่อ คะแนน ผลการเรียน เยี่ยมบ้าน และรหัสเข้าระบบ ย้ายตามนักเรียนไปด้วย ชุมนุมยังอยู่ชุมนุมเดิม</small></div>`,
     didOpen: () => document.querySelectorAll('[data-mvq]').forEach(b => b.onclick = () => { $('#mvc').value = b.dataset.mvq; }),
-    preConfirm: () => { const c = $('#mvc').value.trim().replace(/^ม\s*/, 'ม.').replace(/^ม\.\./, 'ม.'); if (!/^ม\.\d\/\S+$/.test(c)) { Swal.showValidationMessage('กรุณาระบุห้องให้ถูกต้อง เช่น ม.2/4'); return false; } return { class: c, no: one && $('#mvn') ? $('#mvn').value : '' }; } });
+    preConfirm: () => { const c = $('#mvc').value.trim().replace(/^ม\s*/, 'ม.').replace(/^ม\.\./, 'ม.'); if (!/^ม\.\d\/\S+$/.test(c)) { Swal.showValidationMessage('กรุณาระบุห้องให้ถูกต้อง เช่น ม.2/4'); return false; } return { class: c }; } });
   if (!q.isConfirmed) return;
-  const r = await run(() => call('studentMove', { ids: list.map(x => x.id), class: q.value.class, no: q.value.no }));
+  const r = await run(() => call('studentMove', { ids: list.map(x => x.id), class: q.value.class }));
   if (!r) return;
   S.boot = await call('boot');
   await Swal.fire({ icon: 'success', title: 'ย้ายห้องแล้ว ' + r.moved.length + ' คน', html: '<div style="text-align:left;font-size:14px">' + r.moved.map(m => esc(m.name) + ' · ' + esc(m.from) + ' → <b>' + esc(m.to) + '</b> เลขที่ ' + m.no).join('<br>') + '</div>', confirmButtonColor: '#4f46e5' });
@@ -1918,6 +1924,7 @@ function MOCK(a, p) {
     case 'clubAttSummary': return ok({ club: { id: p.id, name: 'ชุมนุมตัวอย่าง' }, sessions: 3, list: MK.students.slice(0, 4).map((s, i) => ({ id: s.id, name: s.prefix + s.name, class: s.class, absent: i, late: 0, leave: 0, came: 3 - i })) });
     case 'yearClose': { let up = 0, gr = 0; st.forEach(s => { const t = p.map[s.class]; if (!t || t === 'คงเดิม') return; if (t === 'จบการศึกษา') gr++; else up++; }); return ok({ promoted: up, graduated: gr, cleared: [], backup: '' }); }
     case 'yearPlan': { const cnt = {}; st.forEach(s => cnt[s.class] = (cnt[s.class] || 0) + 1); const hc = ['ม.1/4']; return ok({ homeClasses: hc, rows: Object.keys(cnt).sort().map(c => { const m = /^ม\.(\d)\/(.+)$/.exec(c); return { from: c, n: cnt[c], home: hc.includes(c), to: +m[1] >= 6 ? 'จบการศึกษา' : 'ม.' + (+m[1] + 1) + '/' + m[2] }; }) }); }
+    case 'studentRenumber': return ok({ changed: 12, classes: 1 });
     case 'studentMove': { const mv = []; (p.ids || []).forEach(id => { const s = by[id]; if (s && s.class !== p.class) { mv.push({ id: id, name: full(s), from: s.class, to: p.class, no: +p.no || 40 }); s.class = p.class; } }); return mv.length ? ok({ moved: mv }) : err('ไม่มีนักเรียนที่ต้องย้าย'); }
     case 'backupRun': return ok({ backup: 'KW-care demo' });
     case 'roster': return ok(st.filter(s => s.class === p.class));

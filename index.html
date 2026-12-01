@@ -266,7 +266,7 @@ tr.click:hover{background:#f5f3ff}
 .pbar.sm{height:7px;margin:4px 0 2px}
 .seg{display:inline-flex;background:#eef2ff;border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:none;border-radius:9px;padding:6px 12px;font-size:14px;color:var(--navy)}
-.seg button.on{background:#fff;box-shadow:0 2px 6px rgba(30,58,95,.12);font-weight:600}
+.seg button.on{background:#fff;box-shadow:0 2px 6px rgba(30,58,95,.12);font-weight:600;color:#4338ca}
 
 /* ---- ออกนอกโรงเรียน ---- */
 .exg{grid-template-columns:minmax(300px,420px) 1fr;align-items:start}
@@ -318,6 +318,28 @@ tr.click:hover{background:#f5f3ff}
 .rpi{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;background:#f8fafc;border-radius:12px}
 .rps{margin-top:12px;break-inside:avoid}.rps h4{margin:0 0 6px;color:#4338ca}.rps table{width:100%;border-collapse:collapse}.rps th,.rps td{border:1px solid #e2e8f0;padding:5px 8px;font-size:14px;text-align:left;vertical-align:top}.rps th{width:38%;background:#f8fafc;font-weight:500}
 .rpph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rpph figure{margin:0}.rpph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.rpph figcaption{font-size:12px;text-align:center;color:var(--mut)}
+.hvpm{display:flex;flex-direction:column;gap:8px;text-align:left}.hvpm label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}.hvpm label:has(input:checked){border-color:#6366f1;background:#eef2ff}.hvpm input{margin-top:4px}.hvpm b{display:block;color:var(--navy)}.hvpm small{color:var(--mut);font-size:13px}
+.hvpn{color:var(--mut);font-size:14px;align-self:center}
+.hvpk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.hvpk div{border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;text-align:center}.hvpk small{display:block;font-size:12px;color:var(--mut)}.hvpk b{font-size:20px;color:var(--navy)}.hvpk i{font-style:normal;font-size:13px;color:var(--mut)}
+.hvpt{width:100%;border-collapse:collapse}.hvpt th,.hvpt td{border:1px solid #cbd5e1;padding:4px 6px;font-size:13.5px;text-align:left;vertical-align:top}.hvpt th{background:#f1f5f9;font-weight:600;color:#1e293b}.hvpt .num{text-align:center}.hvpt .hvpw{font-size:12.5px;color:#334155}.hvpt td:nth-child(2){white-space:nowrap}@media(max-width:700px){.hvpt td:nth-child(2){white-space:normal}}.hvpt tr.hvtot td{font-weight:700;background:#f8fafc}.hvpx{color:#b45309;font-size:12.5px}
+.hvsig3{flex-wrap:wrap}.hvsig3>div{min-width:200px}
+.hvsprint{display:none}
+@media(max-width:700px){.hvpk{grid-template-columns:repeat(3,1fr)}.hvpt th,.hvpt td{font-size:12px;padding:3px 4px}}
+@media print{.rp+.rp{break-before:page;margin-top:0}.rp{padding:0!important}.hvpt tr{break-inside:avoid}.hvpt thead{display:table-header-group}.hvpk b{font-size:16px}.badge{border:1px solid currentColor}body.hvsp>*:not(.hvsprint){display:none!important}body.hvsp .hvsprint{display:block}.rpph img{max-height:62mm}}
+.ctabs{display:flex;flex-wrap:wrap}
+.ccov{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.ccv{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;text-align:left;font-family:inherit;cursor:pointer}.ccv span{display:block;font-size:13px;color:var(--mut)}.ccv b{font-size:18px;color:var(--navy)}
+.ctw{overflow-x:auto;margin:8px 0}.ctab{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}.ctab th{font-size:12px;text-align:center;padding:6px 3px;white-space:nowrap}.ctab td{padding:6px 4px;text-align:center;border-bottom:1px solid #eef2f8}.ctab .cnm{text-align:left;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}.ctab thead .cnm{background:inherit}
+.cdot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}.cdot.l0{background:#22c55e}.cdot.l1{background:#f59e0b}.cdot.l2{background:#ef4444}.cdot.nd{border:2px dashed #cbd5e1}
+.ttlegend .lg.nd::before{background:none;border:2px dashed #cbd5e1;box-sizing:border-box}
+.cwhy{margin-top:10px;display:flex;flex-direction:column;gap:6px}.cwr{display:grid;grid-template-columns:190px 1fr;gap:8px;font-size:14px;border-bottom:1px solid #f1f5f9;padding-bottom:5px}.cwl{color:var(--navy);font-weight:600}
+@media(max-width:600px){.cwr{grid-template-columns:1fr}}
+.cform{display:flex;flex-direction:column;gap:8px;text-align:left}.cform label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}.cform input,.cform select,.cform textarea{font:15px inherit;font-family:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--txt)}.cform .c2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.clist{display:flex;flex-direction:column;gap:10px;margin-top:8px}.citem{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}.cih{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cih small{color:var(--mut);width:100%}.cib{margin:6px 0;font-size:14px;display:flex;flex-direction:column;gap:3px}.cib span{display:inline-block;min-width:88px;color:var(--mut);font-size:12.5px}.cia{display:flex;gap:6px;justify-content:flex-end}
+.creps{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:8px}.crep{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-family:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}.crep:hover{transform:translateY(-1px);box-shadow:var(--sh)}.crep .ci{font-size:26px}.crep b{display:block;color:var(--navy)}.crep small{color:var(--mut);font-size:12.5px}
+.cbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#f1f5f9;flex:1}.cdim{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:center;margin:6px 0}.cdim span{font-size:13.5px}.cdim small{grid-column:2;color:var(--mut);font-size:12px}
+.curg{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+.cscr th.cv{font-size:11.5px;padding:3px 2px}.cnote{font-size:12px;color:var(--mut);margin:6px 0}.ch4{margin:14px 0 6px;color:#4338ca}.crf{margin:8px 0;break-inside:avoid}.crf .res{font-size:13px}
+@media print{.ctab .cnm{position:static}.crf .bigscore{font-size:22px}}
 .rpsig{display:flex;justify-content:space-around;gap:20px;margin-top:36px;text-align:center;line-height:2.2}
 @media(max-width:700px){.hvl{grid-template-columns:1fr}.hfg{grid-template-columns:1fr}.hvmap{height:300px}.hvsave .btn{flex:1}}
 @media print{.noprint,.hvsave,.side,.topbar,.demo{display:none!important}.main{padding:0!important}.rp{box-shadow:none;border:0}.rps th,.rps td{font-size:12px}}
@@ -527,7 +549,7 @@ function navItems() {
     ['weekly', '🗓️', 'รายงานรายสัปดาห์']);
   if (isMgr()) a.push(['claims', '📥', 'คำขอคะแนน'], ['rules', '⚖️', 'เกณฑ์คะแนน']);
   a.push(['evals', '📝', 'ประเมินครู'], ['clubs', '🎪', 'ชุมนุม']);
-  if (r !== 'teacher' || B_hasRoom()) a.push(['asm', '💗', 'สุขภาพใจ']);
+  if (r !== 'teacher' || B_hasRoom()) a.push(['asm', '💗', 'สุขภาพใจ'], ['care', '🤝', 'ดูแลช่วยเหลือ']);
   a.push(['subs', '🔁', 'สอนแทน'], ['students', '🎓', 'นักเรียน']);
   if (r === 'admin' || r === 'academic') a.push(['setup', '⚙️', 'ตั้งค่า']);
   if (r === 'admin') a.push(['users', '👥', 'ผู้ใช้']);
@@ -547,7 +569,7 @@ async function go(page, ctx) {
   S.page = page; S.ctx = ctx || {};
   document.querySelectorAll('.nav').forEach(n => n.classList.toggle('on', n.dataset.nav === page));
   window.scrollTo(0, 0);
-  const fn = { dash: pDash, check: pCheck, behavior: pBehavior, report: pReport, students: pStudents, users: pUsers, me: pMe, teachers: pTeachers, weekly: pWeekly, subs: pSts, setup: pSetup, claims: pClaims, rules: pRules, eval: pEval, evals: pEvals, grades: pGrades, notif: pNotif, clubs: pClubs, asm: pAsm, exit: pExit, hv: pHv, hvp: pHvParent }[page];
+  const fn = { dash: pDash, check: pCheck, behavior: pBehavior, report: pReport, students: pStudents, users: pUsers, me: pMe, teachers: pTeachers, weekly: pWeekly, subs: pSts, setup: pSetup, claims: pClaims, rules: pRules, eval: pEval, evals: pEvals, grades: pGrades, notif: pNotif, clubs: pClubs, care: pCare, asm: pAsm, exit: pExit, hv: pHv, hvp: pHvParent }[page];
   await run(fn, 'bar');
 }
 document.addEventListener('click', e => {
@@ -1993,7 +2015,7 @@ function MOCK(a, p) {
       MK.asm[sid + p.form] = r; return ok({ saved: true, result: r });
     }
     case 'asmOverview': return ok({ round: '2569-2', showPhq: true, classes: MK.classes.map((c, i) => ({ class: c, total: 20, sdq_s: 18 - (i % 4) * 3, sdq_p: 8, sdq_t: 5, eq: 17, phq: 15, risk: i % 5 === 0 ? 1 : 0, high: 1 })) });
-    case 'asmClass': { const cl = p.class || MK.me.homeroom || MK.classes[0]; const lv = i => (i * 7) % 3; return ok({ class: cl, round: '2569-2', showPhq: true, list: st.filter(s => s.class === cl).map((s, i) => ({ id: s.id, no: s.no, name: full(s), forms: i % 4 === 3 ? {} : { sdq_s: { lv: lv(i), total: 8 + i }, eq: { lv: lv(i + 1), total: 70 }, phq: { lv: i % 5, score: i % 5 * 4, risk: i % 7 === 0 } } })) }); }
+    case 'asmClass': { const cl = p.class || MK.me.homeroom || MK.classes[0]; const lv = i => (i * 7) % 3; return ok({ class: cl, round: '2569-2', showPhq: true, list: st.filter(s => s.class === cl).map((s, i) => ({ id: s.id, no: s.no, name: full(s), forms: i % 4 === 3 ? {} : { sdq_s: { lv: lv(i), total: 8 + i, d: { T: lv(i), E: lv(i + 1), C: lv(i + 2), H: lv(i), P: (i % 5) % 3, S: lv(i + 1) }, sc: { E: 2 + i % 6, C: 1 + i % 5, H: 3 + i % 6, P: i % 5, S: 6 + i % 5 } }, eq: { lv: lv(i + 1), total: 70 + i, doms: [lv(i + 1), lv(i), lv(i + 2)], ds: [24 + i % 9, 22 + i % 8, 25 + i % 7] }, phq: { lv: i % 5, score: i % 5 * 4, risk: i % 7 === 0 } } })) }); }
     case 'asmStudent': { const r = MK.asm && MK.asm[p.id + 'sdq_s']; return ok({ id: p.id, name: full(by[p.id]), class: by[p.id].class, round: '2569-2', forms: r ? { sdq_s: { result: r, ts: '2569-11-22' } } : {} }); }
     case 'asmRoundSave': return ok({ round: p.round });
     case 'gradesImport': return ok({ added: p.rows.length, updated: 0, errors: [], errorCount: 0 });
@@ -2009,7 +2031,7 @@ function MOCK(a, p) {
     case 'exitSave': { const s = by[p.studentId]; MK.exits = MK.exits || []; MK.exits.unshift({ id: 'e' + Date.now(), date: MK.today, timeOut: p.timeOut, studentId: s.id, name: full(s), class: s.class, reason: p.reason, detail: p.detail, pickup: p.pickup, phone: p.phone, timeBack: '', by: MK.me.name, mine: true, n30: 1 }); return ok({ id: 'x' }); }
     case 'exitBack': { const e = (MK.exits || []).find(x => x.id === p.id); if (e) e.timeBack = p.timeBack; return ok({ saved: true }); }
     case 'exitDelete': MK.exits = (MK.exits || []).filter(x => x.id !== p.id); return ok({ deleted: true });
-    case 'hvList': case 'hvSummary': case 'hvGet': case 'hvSave': case 'hvPhoto': case 'hvParentGet': case 'hvParentSave': {
+    case 'hvList': case 'hvClassPrint': case 'hvSummary': case 'hvGet': case 'hvSave': case 'hvPhoto': case 'hvParentGet': case 'hvParentSave': {
       MK.hv = MK.hv || {}; const term = '2/2569', terms = ['2/2569', '1/2569'];
       if (!MK.hvSeed) { MK.hvSeed = 1; st.filter(s => s.class === 'ม.5/1').slice(0, 6).forEach((s, i) => { MK.hv[s.id] = { status: i < 3 ? 'done' : i === 3 ? 'draft' : 'parent', visitDate: i < 3 ? MK.addDays(MK.today, -i - 2) : '', risk: ['ปกติ', 'เสี่ยง', 'มีปัญหา', 'ปกติ', 'ปกติ', 'ปกติ'][i], parentAt: i % 2 ? '2569-11-20 19.30' : '', lat: i < 3 ? 17.2236 + (i - 1) * .006 : null, lng: i < 3 ? 104.6262 + (i - 1) * .008 : null, photos: [], data: { members: 4, income: [12000, 7000, 5000, 9000, 15000, 8000][i], famRel: 'อบอุ่น/รักใคร่กันดี', address: (i + 12) + ' หมู่ 7 ต.กุตาไก้', t_screen: i < 3 ? ['ปกติ', 'เสี่ยง', 'มีปัญหา'][i] : undefined, t_urgent: i === 2 ? 'ต้องการความช่วยเหลือเร่งด่วน' : undefined } }; }); }
       const sid = a.indexOf('Parent') > 0 ? MK.me.studentId || st.find(s => s.class === 'ม.5/1').id : p.studentId;
@@ -2017,6 +2039,7 @@ function MOCK(a, p) {
       if (a === 'hvSummary') return ok({ term: term, curTerm: term, terms: terms, classes: MK.classes.map((c, i) => ({ class: c, total: 24, done: c === 'ม.5/1' ? 3 : (i * 5) % 24, draft: 1, parent: (i * 3) % 12, normal: 2 + i % 4, risk: i % 3, problem: i % 5 === 0 ? 1 : 0, teachers: (MK.staff.find(t => t.homeroom === c) || {}).n || '' })),
         cases: [{ id: st[2].id, name: full(st[2]), class: st[2].class, risk: 'มีปัญหา', urgent: true, why: ['รายได้ต่อคนในครอบครัวต่ำกว่า 3,000 บาท/เดือน', 'นักเรียนอยู่ลำพัง'] }],
         points: Object.keys(MK.hv).filter(k => MK.hv[k].lat).map(k => ({ id: k, name: full(by[k]), class: by[k].class, lat: MK.hv[k].lat, lng: MK.hv[k].lng, risk: MK.hv[k].risk })) });
+      if (a === 'hvClassPrint') { const cls = p.class || 'ม.5/1'; return ok({ term: term, class: cls, teachers: ['ครูตัวอย่าง ใจดี'], list: st.filter(s => s.class === cls).sort((x, y) => x.no - y.no).map(s => ({ student: { id: s.id, name: full(s), class: s.class, no: s.no }, rec: MK.hv[s.id] ? Object.assign({ teacherName: 'ครูตัวอย่าง ใจดี' }, MK.hv[s.id], { photos: p.photos ? MK.hv[s.id].photos || [] : [] }) : null })) }); }
       const v = MK.hv[sid];
       if (a === 'hvGet') return ok({ student: { id: sid, name: full(by[sid]), class: by[sid].class, no: by[sid].no }, term: term, rec: v ? Object.assign({ teacherName: 'ครูตัวอย่าง' }, v) : null, prev: { term: '1/2569', data: { members: 5, income: 8000, house: 'บ้านของตนเอง', travel: 'รถจักรยานยนต์', t_observe: 'ไม่ควรคัดลอก' } }, suggest: { level: 'ปกติ', problem: [], risk: [] } });
       if (a === 'hvSave') { MK.hv[sid] = Object.assign(v || { photos: [], parentAt: '' }, { data: p.data, status: p.done ? 'done' : 'draft', visitDate: p.visitDate, lat: p.lat === '' ? null : p.lat, lng: p.lng === '' ? null : p.lng, risk: p.data.t_screen || 'ปกติ' }); return ok({ saved: true, risk: { level: MK.hv[sid].risk } }); }
@@ -2024,9 +2047,235 @@ function MOCK(a, p) {
       if (a === 'hvParentGet') return ok({ student: { id: sid, name: full(by[sid]), class: by[sid].class }, term: term, status: v ? v.status : '', parentAt: v ? v.parentAt : '', data: v ? v.data : null, prev: { members: 5, income: 8000, house: 'บ้านของตนเอง' } });
       if (a === 'hvParentSave') { MK.hv[sid] = Object.assign(v || { photos: [], status: 'parent', lat: null, lng: null, risk: '' }, { data: p.data, parentAt: '2569-12-01 20.00' }); return ok({ saved: true }); }
     }
+    case 'careScreen': case 'careOverview': case 'careList': case 'careSave': case 'careDelete': {
+      const DIMS = [['learn', 'การเรียน'], ['attend', 'การมาเรียน'], ['behav', 'พฤติกรรม/วินัย'], ['health', 'สุขภาพ'], ['econ', 'เศรษฐกิจ'], ['protect', 'การคุ้มครอง/ครอบครัว'], ['risky', 'สารเสพติด/เพศ/เกม'], ['sdq', 'อารมณ์และพฤติกรรม (SDQ)'], ['eq', 'ความฉลาดทางอารมณ์ (EQ)'], ['phq', 'ภาวะซึมเศร้า']];
+      const WHY = { learn: ['เกรดเฉลี่ย 1/2569 = 1.85', 'ติด 0/ร/มส 2 วิชา'], attend: ['ขาด/หนี 7 ครั้ง'], behav: ['ถูกหักคะแนนความประพฤติ 15 คะแนน'], health: ['มีโรคประจำตัว (หอบหืด)'], econ: ['รายได้ต่อคน 1,500 บาท/เดือน', 'บัตรสวัสดิการแห่งรัฐ'], protect: ['ครอบครัวขัดแย้งทะเลาะกันบ่อยครั้ง'], risky: ['เกม: เล่นเกมเกินวันละ 3 ชั่วโมง'], sdq: ['ฉบับนักเรียน คะแนน 17/40', 'อารมณ์ (เสี่ยง)'], eq: ['คะแนน 55/108 ควรพัฒนา'], phq: ['คะแนน 11/27'] };
+      MK.care = MK.care || [{ id: 'c1', studentId: st.find(x => x.class === 'ม.5/1').id, class: 'ม.5/1', date: MK.addDays(MK.today, -3), step: 'ป้องกันและแก้ไข', area: 'เศรษฐกิจ', detail: 'ครอบครัวรายได้น้อย นักเรียนไม่มีค่าอาหารกลางวัน', action: 'ประสานขอทุนการศึกษาและอาหารกลางวันฟรี', result: '', referTo: '', status: 'กำลังช่วยเหลือ', by: 't01', byName: 'ครูตัวอย่าง' }];
+      const scr = list => list.map((s, i) => { const d = {}; DIMS.forEach((x, j) => { const h = (i * 7 + j * 3) % 23; d[x[0]] = (j >= 3 && j <= 6 && i % 5 === 4) || (j >= 7 && i % 4 === 3) ? null : { lv: h === 0 ? 2 : h < 3 ? 1 : 0, why: h < 3 ? WHY[x[0]] : [] }; });
+        const lv = Math.max(...Object.values(d).filter(Boolean).map(x => x.lv)), cs = MK.care.filter(c => c.studentId === s.id);
+        return { id: s.id, no: s.no, name: full(s), class: s.class, d: d, group: ['ปกติ', 'เสี่ยง', 'มีปัญหา'][lv], cases: { n: cs.length, open: cs.filter(c => c.status === 'กำลังช่วยเหลือ' || c.status === 'ส่งต่อแล้ว').length } }; });
+      if (a === 'careScreen') { const cl = p.class || MK.me.homeroom || 'ม.5/1'; return ok({ class: cl, term: '2/2569', round: '2569-2', showPhq: true, dims: DIMS, teachers: ['ครูตัวอย่าง ใจดี'], list: scr(st.filter(x => x.class === cl).sort((x, y) => x.no - y.no)) }); }
+      if (a === 'careOverview') { const all = scr(st), by = {}, dt = {}; DIMS.forEach(x => dt[x[0]] = [0, 0, 0, 0]);
+        all.forEach(r => { const o = by[r.class] = by[r.class] || { class: r.class, teachers: 'ครูที่ปรึกษา ' + r.class, total: 0, g: [0, 0, 0], sdq: [0, 0, 0, 0], eq: [0, 0, 0], phq: 0, open: 0 }; o.total++; o.g[['ปกติ', 'เสี่ยง', 'มีปัญหา'].indexOf(r.group)]++; o.open += r.cases.open ? 1 : 0; if (r.d.sdq) o.sdq[r.d.sdq.lv]++; else o.sdq[3]++; if (r.d.eq) o.eq[r.d.eq.lv]++; else o.eq[2]++; if (r.d.phq && r.d.phq.lv === 2) o.phq++; DIMS.forEach(x => dt[x[0]][r.d[x[0]] ? r.d[x[0]].lv : 3]++); });
+        return ok({ term: '2/2569', round: '2569-2', showPhq: true, dims: DIMS, dimTot: dt, classes: MK.classes.filter(c => by[c]).map(c => by[c]), urgent: all.filter(r => r.group === 'มีปัญหา').map(r => ({ id: r.id, name: r.name, class: r.class, why: DIMS.filter(x => r.d[x[0]] && r.d[x[0]].lv === 2).map(x => x[1]), open: r.cases.open })) }); }
+      if (a === 'careList') { const cl = p.studentId ? by[p.studentId].class : (p.class || 'ม.5/1'); return ok({ class: cl, rows: MK.care.filter(c => p.studentId ? c.studentId === p.studentId : c.class === cl), steps: ['ส่งเสริมพัฒนา', 'ป้องกันและแก้ไข', 'ส่งต่อภายใน', 'ส่งต่อภายนอก'], status: ['กำลังช่วยเหลือ', 'ดีขึ้น', 'คลี่คลาย/ยุติ', 'ส่งต่อแล้ว'], areas: DIMS.map(x => x[1]).concat(['อื่น ๆ']) }); }
+      if (a === 'careSave') { const o = Object.assign({}, p, { class: by[p.studentId].class, by: MK.me.username, byName: MK.me.name }); if (p.id) MK.care = MK.care.map(c => c.id === p.id ? o : c); else { o.id = 'c' + Date.now(); MK.care.unshift(o); } return ok({ id: o.id }); }
+      MK.care = MK.care.filter(c => c.id !== p.id); return ok({ deleted: true });
+    }
     case 'saveUser': case 'userDelete': case 'changePassword': case 'noop': return ok({ saved: true });
   }
   return err('ไม่รู้จักคำสั่ง');
+}
+
+/* ===================== ระบบดูแลช่วยเหลือนักเรียน (คัดกรอง · ช่วยเหลือ/ส่งต่อ · รายงาน) ===================== */
+const CG = ['ปกติ', 'เสี่ยง', 'มีปัญหา'], CGC = ['#16a34a', '#f59e0b', '#dc2626'];
+const CDIM_S = { learn: 'เรียน', attend: 'มาเรียน', behav: 'พฤติกรรม', health: 'สุขภาพ', econ: 'เศรษฐกิจ', protect: 'คุ้มครอง', risky: 'เสพติด/เพศ', sdq: 'SDQ', eq: 'EQ', phq: 'ซึมเศร้า' };
+const cdot = x => x ? `<i class="cdot l${x.lv}" title="${esc(CG[x.lv] + (x.why.length ? ': ' + x.why.join(' · ') : ''))}"></i>` : '<i class="cdot nd" title="ยังไม่มีข้อมูล"></i>';
+const cgb = g => `<span class="badge ${RISK_CLS[g] || ''}">${esc(g)}</span>`;
+const isCareMgr = () => ['admin', 'academic', 'exec'].indexOf(S.me.role) >= 0;
+const CARE_LEGEND = '<p class="ttlegend"><span class="lg done">ปกติ</span><span class="lg now">เสี่ยง</span><span class="lg late">มีปัญหา</span><span class="lg nd">ยังไม่มีข้อมูล</span></p>';
+async function pCare() {
+  const c = S.ctx, B = S.boot, mgr = isCareMgr();
+  if (c.prt) return carePrint();
+  c.tab = c.tab || (mgr && !c.cls ? 'school' : 'screen');
+  if (!c.cls) c.cls = B.classes.includes(S.me.homeroom) ? S.me.homeroom : (mgr ? B.classes[0] : S.me.homeroom);
+  const tabs = (mgr ? [['school', '🏫 ภาพรวมโรงเรียน']] : []).concat([['screen', '🔎 คัดกรองรายห้อง'], ['cases', '🤝 ช่วยเหลือ/ส่งต่อ'], ['reports', '🖨️ รายงาน/พิมพ์']]);
+  $('#main').innerHTML = `<div class="head"><div><h2>🤝 ระบบดูแลช่วยเหลือนักเรียน</h2><p>รู้จักนักเรียนรายบุคคล → คัดกรอง → ส่งเสริม → ป้องกันและแก้ไข → ส่งต่อ</p></div>
+    <div class="bar">${mgr && c.tab !== 'school' ? `<label class="f">ห้อง<select id="ccls">${B.classes.map(x => `<option ${x === c.cls ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : ''}</div></div>
+    <div class="seg ctabs">${tabs.map(t => `<button data-ctab="${t[0]}" class="${c.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="cbody" style="margin-top:14px"></div>`;
+  document.querySelectorAll('[data-ctab]').forEach(b => b.onclick = () => { c.tab = b.dataset.ctab; run(pCare, 'bar'); });
+  if ($('#ccls')) $('#ccls').onchange = e => { c.cls = e.target.value; run(pCare, 'bar'); };
+  if (c.tab === 'school') return careSchool();
+  if (c.tab === 'cases') return careCases();
+  if (c.tab === 'reports') return careReports();
+  return careScreenTab();
+}
+async function careScreenTab() {
+  const c = S.ctx, r = await call('careScreen', { class: c.cls }), L = r.list, n = L.length;
+  c.scr = r;
+  const cnt = [0, 0, 0]; L.forEach(x => cnt[CG.indexOf(x.group)]++);
+  const has = k => L.filter(x => x.d[k]).length, flt = c.cf || 'all';
+  const rows = L.filter(x => flt === 'all' || (flt === 'risk' ? x.group !== 'ปกติ' : flt === 'prob' ? x.group === 'มีปัญหา' : x.cases.open));
+  $('#cbody').innerHTML = `<div class="grid g4">
+    <div class="card kpi"><small>นักเรียนห้อง ${esc(r.class)}</small><b>${n} <span style="font-size:15px">คน</span></b></div>
+    <div class="card kpi grn"><small>กลุ่มปกติ</small><b>${cnt[0]}</b></div>
+    <div class="card kpi amb"><small>กลุ่มเสี่ยง</small><b>${cnt[1]}</b></div>
+    <div class="card kpi red"><small>กลุ่มมีปัญหา</small><b>${cnt[2]}</b></div></div>
+  <div class="card" style="margin-top:14px"><h3>ข้อมูลที่ใช้คัดกรอง (ครบแล้วกี่คน)</h3><div class="ccov">${[['learn', 'ผลการเรียน', 'grades'], ['attend', 'เช็คชื่อเช้า', 'check'], ['econ', 'เยี่ยมบ้าน', 'hv'], ['sdq', 'SDQ', 'asm'], ['eq', 'EQ', 'asm']].concat(r.showPhq ? [['phq', 'ซึมเศร้า', 'asm']] : []).map(x => { const v = has(x[0]), p = n ? Math.round(v * 100 / n) : 0; return `<button class="ccv" data-go="${x[2]}"><span>${x[1]}</span><b>${v}/${n}</b><div class="pbar"><i style="width:${p}%"></i></div></button>`; }).join('')}</div>
+    <small style="color:var(--mut)">ผลคัดกรองคำนวณให้อัตโนมัติจากข้อมูลในระบบ ถ้าข้อมูลด้านไหนยังไม่มีจะขึ้นเป็นวงกลมว่าง แตะการ์ดเพื่อไปเก็บข้อมูลด้านนั้น</small></div>
+  <div class="card" style="margin-top:14px"><div class="tthead"><h3>ผลการคัดกรองรายบุคคล</h3>${CARE_LEGEND}</div>
+    <div class="tthead"><div class="seg">${[['all', 'ทั้งหมด'], ['risk', 'เสี่ยง+มีปัญหา'], ['prob', 'มีปัญหา'], ['case', 'กำลังช่วยเหลือ']].map(x => `<button data-cf="${x[0]}" class="${flt === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div><button class="btn sm" data-cprt="screen">🖨️ พิมพ์แบบสรุปการคัดกรอง</button></div>
+    <div class="ctw"><table class="ctab"><thead><tr><th>#</th><th class="cnm">ชื่อ - สกุล</th>${r.dims.map(d => `<th title="${esc(d[1])}"><span>${CDIM_S[d[0]]}</span></th>`).join('')}<th>กลุ่ม</th><th>ช่วยเหลือ</th></tr></thead><tbody>
+    ${rows.map(x => `<tr class="click" data-cst="${esc(x.id)}"><td>${x.no}</td><td class="cnm">${esc(x.name)}</td>${r.dims.map(d => `<td class="cdc">${cdot(x.d[d[0]])}</td>`).join('')}<td>${cgb(x.group)}</td><td>${x.cases.n ? `<span class="badge ${x.cases.open ? 'amb' : 'grn'}">${x.cases.open ? 'กำลังช่วย ' + x.cases.open : 'บันทึก ' + x.cases.n}</span>` : '<small style="color:var(--mut)">-</small>'}</td></tr>`).join('') || `<tr><td colspan="${r.dims.length + 4}"><div class="empty">ไม่มีนักเรียนในกลุ่มนี้</div></td></tr>`}</tbody></table></div>
+    <small style="color:var(--mut)">แตะชื่อนักเรียนเพื่อดูเหตุผลของผลคัดกรองแต่ละด้าน บันทึกการช่วยเหลือ หรือพิมพ์ระเบียนรายบุคคล</small></div>`;
+  document.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { c.cf = b.dataset.cf; run(careScreenTab, 'bar'); });
+  document.querySelectorAll('[data-cst]').forEach(t => t.onclick = () => careStudent(L.find(x => x.id === t.dataset.cst), r));
+  document.querySelectorAll('[data-cprt]').forEach(b => b.onclick = () => { c.prt = b.dataset.cprt; run(pCare, 'bar'); });
+}
+async function careStudent(x, r) {
+  const q = await Swal.fire({ width: 640, title: esc(x.name), showCloseButton: true, showConfirmButton: true, showDenyButton: true, confirmButtonText: '🤝 บันทึกการช่วยเหลือ', denyButtonText: '🖨️ ระเบียนรายบุคคล', confirmButtonColor: '#4f46e5', denyButtonColor: '#0ea5e9',
+    html: `<div style="text-align:left"><small style="color:var(--mut)">ห้อง ${esc(x.class)} เลขที่ ${x.no} · ผลรวม ${cgb(x.group)}</small>
+    <div class="cwhy">${r.dims.map(d => { const v = x.d[d[0]]; return `<div class="cwr"><span class="cwl">${cdot(v)} ${esc(d[1])}</span><span>${v ? `<b style="color:${CGC[v.lv]}">${CG[v.lv]}</b>${v.why.length ? ' · ' + esc(v.why.join(' · ')) : ''}` : '<span style="color:var(--mut)">ยังไม่มีข้อมูล</span>'}</span></div>`; }).join('')}</div></div>` });
+  if (q.isConfirmed) careForm({ studentId: x.id }, () => run(careScreenTab, 'bar'));
+  else if (q.isDenied) { Object.assign(S.ctx, { prt: 'record', sid: x.id }); run(pCare, 'bar'); }
+}
+async function careForm(row, done) {
+  const c = S.ctx; let meta = c.cmeta;
+  if (!meta) { const r = await run(() => call('careList', { class: c.cls })); if (!r) return; meta = c.cmeta = { steps: r.steps, status: r.status, areas: r.areas }; }
+  const stu = (c.scr && c.scr.class === c.cls ? c.scr.list : null) || (await run(() => call('careScreen', { class: c.cls })) || { list: [] }).list;
+  const o = (a, v) => a.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  const q = await Swal.fire({ width: 640, title: row.id ? 'แก้ไขบันทึกการช่วยเหลือ' : 'บันทึกการช่วยเหลือนักเรียน', showCancelButton: true, confirmButtonText: 'บันทึก', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5',
+    html: `<div class="cform">
+      <label>นักเรียน<select id="cf_s">${stu.map(s => `<option value="${esc(s.id)}" ${s.id === row.studentId ? 'selected' : ''}>${s.no}. ${esc(s.name)}</option>`).join('')}</select></label>
+      <div class="c2"><label>วันที่<input type="date" id="cf_d" value="${esc(row.date || S.boot.today)}" max="${S.boot.today}"></label><label>ด้านที่ช่วยเหลือ<select id="cf_a">${o(meta.areas, row.area)}</select></label></div>
+      <label>ประเภทการช่วยเหลือ<select id="cf_t">${o(meta.steps, row.step || meta.steps[1])}</select></label>
+      <label>ปัญหา / สิ่งที่พบ *<textarea id="cf_p" rows="2">${esc(row.detail || '')}</textarea></label>
+      <label>วิธีการช่วยเหลือ<textarea id="cf_m" rows="2" placeholder="เช่น พูดคุยให้คำปรึกษา ประสานผู้ปกครอง จัดหาทุน">${esc(row.action || '')}</textarea></label>
+      <label id="cf_rw">ส่งต่อไปที่<input id="cf_r" value="${esc(row.referTo || '')}" placeholder="เช่น ครูแนะแนว ฝ่ายปกครอง รพ.สต. โรงพยาบาล อบต."></label>
+      <label>ผลการช่วยเหลือ<textarea id="cf_o" rows="2">${esc(row.result || '')}</textarea></label>
+      <label>สถานะ<select id="cf_st">${o(meta.status, row.status || meta.status[0])}</select></label></div>`,
+    didOpen: () => { const f = () => { $('#cf_rw').style.display = /ส่งต่อ/.test($('#cf_t').value) ? '' : 'none'; }; $('#cf_t').onchange = f; f(); },
+    preConfirm: () => { const v = { id: row.id || '', studentId: $('#cf_s').value, date: $('#cf_d').value, area: $('#cf_a').value, step: $('#cf_t').value, detail: $('#cf_p').value.trim(), action: $('#cf_m').value.trim(), referTo: /ส่งต่อ/.test($('#cf_t').value) ? $('#cf_r').value.trim() : '', result: $('#cf_o').value.trim(), status: $('#cf_st').value };
+      if (!v.detail) { Swal.showValidationMessage('กรุณาระบุปัญหา/สิ่งที่พบ'); return false; } return v; } });
+  if (!q.isConfirmed) return;
+  if (await run(() => call('careSave', q.value))) { toast.fire({ icon: 'success', title: 'บันทึกแล้ว' }); if (done) done(); }
+}
+const STEP_C = { 'ส่งเสริมพัฒนา': 'grn', 'ป้องกันและแก้ไข': 'amb', 'ส่งต่อภายใน': 'sky', 'ส่งต่อภายนอก': 'red' };
+async function careCases() {
+  const c = S.ctx, r = await call('careList', { class: c.cls }); c.cmeta = { steps: r.steps, status: r.status, areas: r.areas };
+  const open = r.rows.filter(x => x.status === 'กำลังช่วยเหลือ' || x.status === 'ส่งต่อแล้ว').length, stu = new Set(r.rows.map(x => x.studentId)).size;
+  $('#cbody').innerHTML = `<div class="grid g4"><div class="card kpi"><small>บันทึกทั้งหมด</small><b>${r.rows.length}</b></div><div class="card kpi amb"><small>กำลังช่วยเหลือ/ส่งต่อ</small><b>${open}</b></div><div class="card kpi grn"><small>ดีขึ้น/คลี่คลาย</small><b>${r.rows.length - open}</b></div><div class="card kpi"><small>นักเรียนที่ได้รับการดูแล</small><b>${stu}</b></div></div>
+  <div class="card" style="margin-top:14px"><div class="tthead"><h3>บันทึกการช่วยเหลือ/ส่งต่อ ห้อง ${esc(r.class)}</h3><div class="bar"><button class="btn sm" id="cadd">＋ บันทึกการช่วยเหลือ</button><button class="btn sec sm" data-cprt="cases">🖨️ พิมพ์</button></div></div>
+  ${r.rows.length ? `<div class="clist">${r.rows.map(x => `<div class="citem"><div class="cih"><b>${esc((c.scr && (c.scr.list.find(s => s.id === x.studentId) || {}).name) || x.studentId)}</b><span class="badge ${STEP_C[x.step] || ''}">${esc(x.step)}</span><span class="badge ${x.status === 'กำลังช่วยเหลือ' || x.status === 'ส่งต่อแล้ว' ? 'amb' : 'grn'}">${esc(x.status)}</span><small>${esc(thDate(x.date))} · ${esc(x.area)} · โดย ${esc(x.byName)}</small></div>
+    <div class="cib"><div><span>ปัญหา</span>${esc(x.detail)}</div>${x.action ? `<div><span>การช่วยเหลือ</span>${esc(x.action)}</div>` : ''}${x.referTo ? `<div><span>ส่งต่อ</span>${esc(x.referTo)}</div>` : ''}${x.result ? `<div><span>ผล</span>${esc(x.result)}</div>` : ''}</div>
+    <div class="cia"><button class="btn sec sm" data-cedit="${esc(x.id)}">แก้ไข</button><button class="btn sec sm" data-cdel="${esc(x.id)}">ลบ</button></div></div>`).join('')}</div>` : '<div class="empty">ยังไม่มีบันทึกการช่วยเหลือ กด "บันทึกการช่วยเหลือ" เมื่อพบนักเรียนที่ต้องดูแล หรือแตะชื่อนักเรียนในแท็บคัดกรอง</div>'}</div>`;
+  if (!c.scr || c.scr.class !== c.cls) { c.scr = await call('careScreen', { class: c.cls }).catch(() => null); if (c.scr && r.rows.length) return careCases(); }
+  $('#cadd').onclick = () => careForm({}, () => run(careCases, 'bar'));
+  document.querySelectorAll('[data-cedit]').forEach(b => b.onclick = () => careForm(r.rows.find(x => x.id === b.dataset.cedit), () => run(careCases, 'bar')));
+  document.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => { const q = await Swal.fire({ icon: 'warning', title: 'ลบบันทึกนี้?', showCancelButton: true, confirmButtonText: 'ลบ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#dc2626' }); if (q.isConfirmed && await run(() => call('careDelete', { id: b.dataset.cdel }))) run(careCases, 'bar'); });
+  document.querySelectorAll('[data-cprt]').forEach(b => b.onclick = () => { c.prt = b.dataset.cprt; run(pCare, 'bar'); });
+}
+async function careReports() {
+  const c = S.ctx, mgr = isCareMgr();
+  const R = [['screen', '🔎', 'แบบสรุปผลการคัดกรองนักเรียนรายห้อง', 'ผลคัดกรอง 10 ด้าน แยกกลุ่มปกติ เสี่ยง มีปัญหา พร้อมเหตุผล'],
+    ['sdq', '🧩', 'สรุปผลการประเมิน SDQ รายห้อง', 'แยก 5 ด้าน (อารมณ์ ความประพฤติ สมาธิ เพื่อน สัมพันธภาพ) เลือกฉบับครู นักเรียน หรือผู้ปกครอง'],
+    ['eq', '🌈', 'สรุปผลการประเมิน EQ รายห้อง', 'ด้านดี เก่ง สุข และคะแนนรวม'],
+    ['cases', '🤝', 'บันทึกการช่วยเหลือและส่งต่อ รายห้อง', 'การส่งเสริม ป้องกันแก้ไข และส่งต่อ พร้อมผลการช่วยเหลือ'],
+    ['record', '📒', 'ระเบียนนักเรียนรายบุคคล', 'ข้อมูลส่วนตัว การมาเรียน พฤติกรรม ผลการเรียน ผลคัดกรอง SDQ/EQ เยี่ยมบ้าน การช่วยเหลือ (เลือกนักเรียน)'],
+    ['hv', '🏡', 'สรุปผลการเยี่ยมบ้านรายห้อง', 'ไปที่หน้าพิมพ์รายงานเยี่ยมบ้าน']];
+  const RS = [['school', '🏫', 'สรุปผลการคัดกรองทั้งโรงเรียน', 'จำนวนนักเรียนแต่ละกลุ่มรายห้อง รายด้าน และรายชื่อนักเรียนกลุ่มมีปัญหา'],
+    ['schoolsdq', '📈', 'สรุปผล SDQ / EQ ทั้งโรงเรียน', 'จำนวนนักเรียนแต่ละระดับ แยกรายห้อง']];
+  const card = x => `<button class="crep" data-rep="${x[0]}"><span class="ci">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`;
+  $('#cbody').innerHTML = `<div class="card"><h3>รายงานห้อง ${esc(c.cls)}</h3><div class="creps">${R.map(card).join('')}</div></div>
+    ${mgr ? `<div class="card" style="margin-top:14px"><h3>รายงานระดับโรงเรียน</h3><div class="creps">${RS.map(card).join('')}</div></div>` : ''}
+    <p style="color:var(--mut);font-size:13px;margin-top:10px">ทุกรายงานกด "พิมพ์" แล้วเลือก "บันทึกเป็น PDF" เพื่อเก็บไฟล์หรือส่งต่อได้</p>`;
+  document.querySelectorAll('[data-rep]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.rep;
+    if (k === 'hv') return go('hv', { class: c.cls, print: 'sum' });
+    if (k === 'sdq') { const q = await Swal.fire({ title: 'เลือกฉบับ SDQ', input: 'radio', inputOptions: { sdq_t: 'ฉบับครู', sdq_s: 'ฉบับนักเรียนประเมินตนเอง', sdq_p: 'ฉบับผู้ปกครอง' }, inputValue: 'sdq_s', confirmButtonText: 'ดูรายงาน', showCancelButton: true, cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5' }); if (!q.isConfirmed) return; c.sdqf = q.value; }
+    if (k === 'record') { const r = c.scr && c.scr.class === c.cls ? c.scr : await run(() => call('careScreen', { class: c.cls })); if (!r) return; c.scr = r;
+      const q = await Swal.fire({ title: 'ระเบียนนักเรียนรายบุคคล', input: 'select', inputOptions: Object.fromEntries(r.list.map(s => [s.id, s.no + '. ' + s.name])), confirmButtonText: 'ดูระเบียน', showCancelButton: true, cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5' }); if (!q.isConfirmed) return; c.sid = q.value; }
+    c.prt = k; run(pCare, 'bar');
+  });
+}
+async function careSchool() {
+  const c = S.ctx, r = await call('careOverview'); c.ov = r;
+  const T = r.classes.reduce((a, x) => { a.n += x.total; x.g.forEach((v, i) => a.g[i] += v); a.open += x.open; return a; }, { n: 0, g: [0, 0, 0], open: 0 });
+  const bar = (a, tot) => `<div class="cbar">${a.slice(0, 3).map((v, i) => v ? `<i style="width:${v * 100 / tot}%;background:${CGC[i]}" title="${CG[i]} ${v}"></i>` : '').join('')}</div>`;
+  $('#cbody').innerHTML = `<div class="grid g4"><div class="card kpi"><small>นักเรียนทั้งหมด</small><b>${T.n}</b></div><div class="card kpi grn"><small>กลุ่มปกติ</small><b>${T.g[0]}</b></div><div class="card kpi amb"><small>กลุ่มเสี่ยง</small><b>${T.g[1]}</b></div><div class="card kpi red"><small>กลุ่มมีปัญหา</small><b>${T.g[2]}</b></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="tthead"><h3>ผลคัดกรองรายห้อง</h3><button class="btn sm" data-cprt="school">🖨️ พิมพ์</button></div><table class="hvct"><thead><tr><th>ห้อง</th><th>สัดส่วน</th><th class="num">ปกติ</th><th class="num">เสี่ยง</th><th class="num">ปัญหา</th><th class="num">ช่วยเหลือ</th></tr></thead><tbody>
+    ${r.classes.map(x => `<tr class="click" data-ccls="${esc(x.class)}"><td><b>${esc(x.class)}</b><br><small style="color:var(--mut)">${esc(x.teachers || '-')}</small></td><td style="min-width:110px">${bar(x.g, x.total)}</td><td class="num">${x.g[0]}</td><td class="num">${x.g[1]}</td><td class="num">${x.g[2]}</td><td class="num">${x.open}</td></tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>ผลคัดกรองรายด้าน (ทั้งโรงเรียน)</h3>${CARE_LEGEND}${r.dims.map(d => { const a = r.dimTot[d[0]], has = a[0] + a[1] + a[2]; return `<div class="cdim"><span>${esc(d[1])}</span>${has ? bar(a, has) : '<div class="cbar"></div>'}<small>${has ? 'เสี่ยง ' + a[1] + ' · ปัญหา ' + a[2] : 'ยังไม่มีข้อมูล'}${a[3] ? ' · ไม่มีข้อมูล ' + a[3] : ''}</small></div>`; }).join('')}
+    <h3 style="margin-top:16px">นักเรียนกลุ่มมีปัญหา (${r.urgent.length} คน)</h3>${r.urgent.length ? `<div class="curg">${r.urgent.slice(0, 60).map(u => `<div><b class="click" data-prof="${esc(u.id)}">${esc(u.name)}</b> <small>${esc(u.class)}</small> <small style="color:#dc2626">${esc(u.why.join(', '))}</small>${u.open ? ' <span class="badge amb">กำลังช่วยเหลือ</span>' : ' <span class="badge red">ยังไม่มีบันทึกช่วยเหลือ</span>'}</div>`).join('')}</div>` : '<div class="empty">ไม่มี 🎉</div>'}</div></div>`;
+  document.querySelectorAll('[data-ccls]').forEach(t => t.onclick = () => { c.cls = t.dataset.ccls; c.tab = 'screen'; run(pCare, 'bar'); });
+  document.querySelectorAll('[data-cprt]').forEach(b => b.onclick = () => { c.prt = b.dataset.cprt; run(pCare, 'bar'); });
+}
+/* ---------- หน้าพิมพ์รายงาน ---------- */
+const sigBox = (who) => `<div>ลงชื่อ ......................................<br>(${esc(who[0] || '......................................')})<br>${esc(who[1])}</div>`;
+const rpHead = (t, sub) => `<div class="rph"><div class="logo"></div><div><h2>${t}</h2><p>${esc(S.boot.school)}${sub ? ' · ' + sub : ''}</p></div></div>`;
+async function carePrint() {
+  const c = S.ctx, k = c.prt, back = () => { c.prt = ''; run(pCare, 'bar'); };
+  let body = '', title = '';
+  const tch = r => (r.teachers || []).length ? r.teachers : [''];
+  const sigs = (r, extra) => `<div class="rpsig hvsig3">${tch(r).map(t => sigBox([t, 'ครูที่ปรึกษา'])).join('')}${sigBox(['', 'หัวหน้างานระบบดูแลช่วยเหลือนักเรียน'])}${extra === false ? '' : sigBox(['', 'ผู้อำนวยการโรงเรียน'])}</div>`;
+  if (k === 'screen') {
+    const r = await call('careScreen', { class: c.cls }), cnt = [0, 0, 0]; r.list.forEach(x => cnt[CG.indexOf(x.group)]++); title = 'สรุปการคัดกรอง ' + r.class;
+    const dimN = r.dims.map(d => [d, [0, 1, 2].map(l => r.list.filter(x => x.d[d[0]] && x.d[d[0]].lv === l).length)]);
+    body = `<div class="card rp hvps">${rpHead('แบบสรุปผลการคัดกรองนักเรียน ห้อง ' + esc(r.class), 'ภาคเรียนที่ ' + esc(r.term))}
+      <div class="hvpk"><div><small>นักเรียนทั้งหมด</small><b>${r.list.length}</b></div><div><small>กลุ่มปกติ</small><b>${cnt[0]}</b></div><div><small>กลุ่มเสี่ยง</small><b>${cnt[1]}</b></div><div><small>กลุ่มมีปัญหา</small><b>${cnt[2]}</b></div></div>
+      <table class="hvpt cscr"><thead><tr><th class="num">ที่</th><th>ชื่อ - สกุล</th>${r.dims.map(d => `<th class="num cv"><span>${esc(CDIM_S[d[0]])}</span></th>`).join('')}<th class="num">กลุ่ม</th></tr></thead><tbody>
+      ${r.list.map(x => `<tr><td class="num">${x.no}</td><td style="white-space:nowrap">${esc(x.name)}</td>${r.dims.map(d => { const v = x.d[d[0]]; return `<td class="num">${v ? ['✓', 'ส', 'ป'][v.lv] : '-'}</td>`; }).join('')}<td class="num"><b style="color:${CGC[CG.indexOf(x.group)]}">${x.group}</b></td></tr>`).join('')}
+      <tr class="hvtot"><td colspan="2">เสี่ยง (ส) / มีปัญหา (ป)</td>${dimN.map(x => `<td class="num">${x[1][1]}/${x[1][2]}</td>`).join('')}<td></td></tr></tbody></table>
+      <p class="cnote">✓ = ปกติ · ส = เสี่ยง · ป = มีปัญหา · - = ยังไม่มีข้อมูล · คัดกรองจากผลการเรียน การมาเรียน คะแนนความประพฤติ แบบบันทึกเยี่ยมบ้าน และแบบประเมิน SDQ/EQ${r.showPhq ? '/ภาวะซึมเศร้า' : ''} รอบ ${esc(r.round)}</p>
+      ${r.list.some(x => x.group !== 'ปกติ') ? `<h4 class="ch4">รายละเอียดนักเรียนกลุ่มเสี่ยงและกลุ่มมีปัญหา</h4><table class="hvpt"><colgroup><col style="width:30%"><col style="width:12%"><col></colgroup><thead><tr><th>ชื่อ - สกุล</th><th>กลุ่ม</th><th>ด้านที่พบ / เหตุผล</th></tr></thead><tbody>${r.list.filter(x => x.group !== 'ปกติ').map(x => `<tr><td>${x.no}. ${esc(x.name)}</td><td>${cgb(x.group)}</td><td class="hvpw">${r.dims.filter(d => x.d[d[0]] && x.d[d[0]].lv).map(d => `<b>${esc(d[1])}</b>${x.d[d[0]].why.length ? ': ' + esc(x.d[d[0]].why.join(', ')) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${sigs(r)}</div>`;
+  } else if (k === 'sdq') {
+    const [r, sc] = await Promise.all([call('asmClass', { class: c.cls }), call('careScreen', { class: c.cls })]), f = c.sdqf || 'sdq_s', fn = { sdq_t: 'ฉบับครู', sdq_s: 'ฉบับนักเรียนประเมินตนเอง', sdq_p: 'ฉบับผู้ปกครอง' }[f]; title = 'SDQ ' + r.class;
+    const A = [['E', 'อารมณ์'], ['C', 'ความประพฤติ'], ['H', 'สมาธิสั้น/อยู่ไม่นิ่ง'], ['P', 'ความสัมพันธ์กับเพื่อน'], ['S', 'สัมพันธภาพทางสังคม (จุดแข็ง)']];
+    const done = r.list.filter(x => x.forms[f] && x.forms[f].d), cnt = k2 => [0, 1, 2].map(l => done.filter(x => x.forms[f].d[k2] === l).length);
+    const L = (lv, s) => s ? ['จุดแข็ง', 'ควรส่งเสริม', 'ควรพัฒนา'][lv] : CG[lv];
+    body = `<div class="card rp hvps">${rpHead('สรุปผลการประเมินพฤติกรรมนักเรียน (SDQ) ห้อง ' + esc(r.class), fn + ' · รอบ ' + esc(r.round))}
+      <div class="hvpk"><div><small>นักเรียน</small><b>${r.list.length}</b></div><div><small>ประเมินแล้ว</small><b>${done.length}</b></div>${[0, 1, 2].map(l => `<div><small>ภาพรวม${CG[l]}</small><b>${cnt('T')[l]}</b></div>`).join('')}</div>
+      <table class="hvpt"><thead><tr><th class="num">ที่</th><th>ชื่อ - สกุล</th>${A.map(a => `<th class="num">${a[1]}</th>`).join('')}<th class="num">คะแนนรวม</th><th class="num">ภาพรวม</th></tr></thead><tbody>
+      ${r.list.map(x => { const o = x.forms[f]; return `<tr><td class="num">${x.no}</td><td style="white-space:nowrap">${esc(x.name)}</td>${o && o.d ? A.map(a => `<td class="num" style="color:${CGC[o.d[a[0]]]}">${o.sc ? o.sc[a[0]] + ' ' : ''}${L(o.d[a[0]], a[0] === 'S')}</td>`).join('') + `<td class="num">${o.total}</td><td class="num"><b style="color:${CGC[o.d.T]}">${CG[o.d.T]}</b></td>` : `<td colspan="${A.length + 2}" class="num" style="color:#94a3b8">ยังไม่ได้ประเมิน</td>`}</tr>`; }).join('')}</tbody></table>
+      <h4 class="ch4">สรุปจำนวนนักเรียนรายด้าน</h4><table class="hvpt"><thead><tr><th>ด้าน</th><th class="num">ปกติ / จุดแข็ง</th><th class="num">เสี่ยง / ควรส่งเสริม</th><th class="num">มีปัญหา / ควรพัฒนา</th></tr></thead><tbody>${A.concat([['T', 'ภาพรวม (คะแนนรวม 4 ด้าน)']]).map(a => { const n = cnt(a[0]); return `<tr><td>${a[1]}</td>${n.map(v => `<td class="num">${v} คน${done.length ? ' (' + Math.round(v * 100 / done.length) + '%)' : ''}</td>`).join('')}</tr>`; }).join('')}</tbody></table>
+      <p class="cnote">แบบประเมินจุดแข็งและจุดอ่อน (SDQ) เป็นแบบคัดกรองเบื้องต้น ไม่ใช่การวินิจฉัย</p>${sigs(sc)}</div>`;
+  } else if (k === 'eq') {
+    const [r, sc] = await Promise.all([call('asmClass', { class: c.cls }), call('careScreen', { class: c.cls })]); title = 'EQ ' + r.class;
+    const D = ['ดี', 'เก่ง', 'สุข'], LE = ['ดี', 'ปานกลาง', 'ควรพัฒนา'], done = r.list.filter(x => x.forms.eq && x.forms.eq.doms);
+    body = `<div class="card rp hvps">${rpHead('สรุปผลการประเมินความฉลาดทางอารมณ์ (EQ) ห้อง ' + esc(r.class), 'รอบ ' + esc(r.round))}
+      <div class="hvpk"><div><small>นักเรียน</small><b>${r.list.length}</b></div><div><small>ประเมินแล้ว</small><b>${done.length}</b></div>${[0, 1, 2].map(l => `<div><small>ภาพรวม${LE[l]}</small><b>${done.filter(x => x.forms.eq.lv === l).length}</b></div>`).join('')}</div>
+      <table class="hvpt"><thead><tr><th class="num">ที่</th><th>ชื่อ - สกุล</th>${D.map(d => `<th class="num">ด้าน${d} (36)</th>`).join('')}<th class="num">รวม (108)</th><th class="num">ภาพรวม</th></tr></thead><tbody>
+      ${r.list.map(x => { const o = x.forms.eq; return `<tr><td class="num">${x.no}</td><td style="white-space:nowrap">${esc(x.name)}</td>${o && o.doms ? o.doms.map((l, i) => `<td class="num" style="color:${CGC[l]}">${o.ds ? o.ds[i] + ' ' : ''}${LE[l]}</td>`).join('') + `<td class="num">${o.total}</td><td class="num"><b style="color:${CGC[o.lv]}">${LE[o.lv]}</b></td>` : `<td colspan="5" class="num" style="color:#94a3b8">ยังไม่ได้ประเมิน</td>`}</tr>`; }).join('')}</tbody></table>
+      <h4 class="ch4">สรุปจำนวนนักเรียนรายด้าน</h4><table class="hvpt"><thead><tr><th>ด้าน</th>${LE.map(l => `<th class="num">${l}</th>`).join('')}</tr></thead><tbody>${D.map((d, i) => `<tr><td>ด้าน${d}</td>${[0, 1, 2].map(l => `<td class="num">${done.filter(x => x.forms.eq.doms[i] === l).length} คน</td>`).join('')}</tr>`).join('')}<tr class="hvtot"><td>ภาพรวม</td>${[0, 1, 2].map(l => `<td class="num">${done.filter(x => x.forms.eq.lv === l).length} คน</td>`).join('')}</tr></tbody></table>
+      <p class="cnote">เกณฑ์: ร้อยละ 75 ขึ้นไป = ดี · ร้อยละ 55-74 = ปานกลาง · ต่ำกว่าร้อยละ 55 = ควรพัฒนา</p>${sigs(sc)}</div>`;
+  } else if (k === 'cases') {
+    const [r, sc] = await Promise.all([call('careList', { class: c.cls }), call('careScreen', { class: c.cls })]), nm = {}; sc.list.forEach(s => nm[s.id] = s); title = 'การช่วยเหลือ ' + r.class;
+    body = `<div class="card rp hvps">${rpHead('บันทึกการช่วยเหลือและส่งต่อนักเรียน ห้อง ' + esc(r.class), 'ภาคเรียนที่ ' + esc(sc.term))}
+      <div class="hvpk">${r.steps.map(s => `<div><small>${s}</small><b>${r.rows.filter(x => x.step === s).length}</b></div>`).join('')}</div>
+      ${r.rows.length ? `<table class="hvpt"><colgroup><col style="width:11%"><col style="width:20%"><col style="width:13%"><col><col style="width:12%"></colgroup><thead><tr><th>วันที่</th><th>นักเรียน</th><th>ประเภท/ด้าน</th><th>ปัญหา · การช่วยเหลือ · ผล</th><th>สถานะ</th></tr></thead><tbody>${r.rows.map(x => `<tr><td>${esc(thDate(x.date))}</td><td>${nm[x.studentId] ? nm[x.studentId].no + '. ' + esc(nm[x.studentId].name) : esc(x.studentId)}</td><td>${esc(x.step)}<br><small>${esc(x.area)}</small></td><td class="hvpw"><b>ปัญหา:</b> ${esc(x.detail)}${x.action ? '<br><b>ช่วยเหลือ:</b> ' + esc(x.action) : ''}${x.referTo ? '<br><b>ส่งต่อ:</b> ' + esc(x.referTo) : ''}${x.result ? '<br><b>ผล:</b> ' + esc(x.result) : ''}<br><small>บันทึกโดย ${esc(x.byName)}</small></td><td>${esc(x.status)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ยังไม่มีบันทึกการช่วยเหลือ</div>'}
+      ${sigs(sc)}</div>`;
+  } else if (k === 'record') {
+    const sid = c.sid, safe = p => p.catch(() => null);
+    const [pf, gd, am, hv, cl, sc] = await Promise.all([call('profile', { id: sid }), safe(call('gradesOf', { id: sid })), safe(call('asmStudent', { id: sid })), safe(call('hvGet', { studentId: sid })), safe(call('careList', { studentId: sid })), safe(call('careScreen', { class: c.cls }))]);
+    const st = pf.student, me = sc ? sc.list.find(x => x.id === sid) : null; title = 'ระเบียน ' + st.name;
+    const rec = hv && hv.rec, d = rec ? rec.data || {} : {};
+    const hvRows = rec ? HVF.slice(0, 4).map(s => s.f.map(f => [f[1], hvValue(f, d[f[0]])]).filter(x => x[1])).flat() : [];
+    const att = pf.att || {}, g0 = gd && gd.terms && gd.terms[0];
+    body = `<div class="card rp hvps">${rpHead('ระเบียนนักเรียนรายบุคคล', 'ข้อมูล ณ ' + esc(thDate(S.boot.today)))}
+      <div class="rpi"><div><b style="font-size:18px">${esc(st.name)}</b><br>ห้อง ${esc(st.class)} เลขที่ ${st.no} · รหัส ${esc(st.id)}</div><div>${me ? 'ผลคัดกรอง: ' + cgb(me.group) : ''}${gd && gd.gpax != null ? '<br>เกรดเฉลี่ยสะสม <b>' + gd.gpax.toFixed(2) + '</b>' : ''}</div></div>
+      ${hvRows.length ? `<div class="rps"><h4>ข้อมูลส่วนตัวและครอบครัว (จากแบบบันทึกเยี่ยมบ้าน ${esc(hv.term)})</h4><table>${hvRows.map(x => `<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</table></div>` : ''}
+      <div class="rps"><h4>การมาเรียนและความประพฤติ (120 วันล่าสุด)</h4><table><tr><th>อัตราการมาเรียน (เช็คชื่อเช้า)</th><td>${pf.rate != null ? pf.rate + '%' : '-'}</td></tr><tr><th>ขาด / ลาป่วย / ลากิจ / สาย / หนี</th><td>${att.A || 0} / ${att.L || 0} / ${att.K || 0} / ${att.S || 0} / ${att.T || 0} ครั้ง</td></tr><tr><th>คะแนนความประพฤติ</th><td>${pf.score} (ความดี +${pf.good} · ถูกหัก −${pf.bad})</td></tr>${(pf.behavior || []).slice(0, 6).map(b => `<tr><th>${esc(thDate(b.date))} ${b.kind === 'good' ? 'ความดี' : 'ถูกหัก'}</th><td>${esc(b.category)} ${b.kind === 'good' ? '+' : '−'}${b.points}${b.note ? ' · ' + esc(b.note) : ''}</td></tr>`).join('')}</table></div>
+      ${gd && gd.terms && gd.terms.length ? `<div class="rps"><h4>ผลการเรียน</h4><table><tr><th>ภาคเรียน</th><td>${gd.terms.map(t => `${esc(t.term)}: <b>${t.gpa != null ? t.gpa.toFixed(2) : '-'}</b>`).join(' · ')}</td></tr>${g0 ? `<tr><th>รายวิชา ภาคเรียน ${esc(g0.term)}</th><td>${g0.items.map(i => `${esc(i.code)} ${esc(i.name)} <b>${esc(i.grade)}</b>`).join(' · ')}</td></tr>` : ''}</table></div>` : ''}
+      ${me ? `<div class="rps"><h4>ผลการคัดกรอง</h4><table>${sc.dims.map(dm => { const v = me.d[dm[0]]; return `<tr><th>${esc(dm[1])}</th><td>${v ? `<b style="color:${CGC[v.lv]}">${CG[v.lv]}</b>${v.why.length ? ' · ' + esc(v.why.join(' · ')) : ''}` : '<span style="color:#94a3b8">ยังไม่มีข้อมูล</span>'}</td></tr>`; }).join('')}</table></div>` : ''}
+      ${am && Object.keys(am.forms).length ? `<div class="rps"><h4>แบบประเมิน รอบ ${esc(am.round)}</h4>${Object.keys(am.forms).map(f => `<div class="crf"><b>${esc(ASM_META[f][2])}</b> <small>${esc(am.forms[f].ts)}</small>${resultHtml(f, am.forms[f].result, false)}</div>`).join('')}</div>` : ''}
+      ${cl && cl.rows.length ? `<div class="rps"><h4>การช่วยเหลือและส่งต่อ</h4><table class="hvpt"><colgroup><col style="width:16%"><col style="width:16%"><col><col style="width:16%"></colgroup><thead><tr><th>วันที่</th><th>ประเภท</th><th>รายละเอียด</th><th>สถานะ</th></tr></thead><tbody>${cl.rows.map(x => `<tr><td>${esc(thDate(x.date))}</td><td>${esc(x.step)}</td><td class="hvpw">${esc(x.detail)}${x.action ? '<br>ช่วยเหลือ: ' + esc(x.action) : ''}${x.referTo ? '<br>ส่งต่อ: ' + esc(x.referTo) : ''}${x.result ? '<br>ผล: ' + esc(x.result) : ''}</td><td>${esc(x.status)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <div class="rpsig">${sigBox([sc && sc.teachers[0] || '', 'ครูที่ปรึกษา'])}${sigBox(['', 'ผู้ปกครอง'])}</div></div>`;
+  } else if (k === 'school') {
+    const r = c.ov || await call('careOverview'); title = 'คัดกรองทั้งโรงเรียน';
+    const T = r.classes.reduce((a, x) => { a.n += x.total; x.g.forEach((v, i) => a.g[i] += v); a.open += x.open; return a; }, { n: 0, g: [0, 0, 0], open: 0 });
+    body = `<div class="card rp hvps">${rpHead('สรุปผลการคัดกรองนักเรียนทั้งโรงเรียน', 'ภาคเรียนที่ ' + esc(r.term) + ' · ข้อมูล ณ ' + esc(thDate(S.boot.today)))}
+      <div class="hvpk"><div><small>นักเรียน</small><b>${T.n}</b></div>${[0, 1, 2].map(i => `<div><small>กลุ่ม${CG[i]}</small><b>${T.g[i]} <i>(${T.n ? Math.round(T.g[i] * 100 / T.n) : 0}%)</i></b></div>`).join('')}<div><small>กำลังได้รับการช่วยเหลือ</small><b>${T.open}</b></div></div>
+      <table class="hvpt"><thead><tr><th>ห้อง</th><th>ครูที่ปรึกษา</th><th class="num">นักเรียน</th><th class="num">ปกติ</th><th class="num">เสี่ยง</th><th class="num">มีปัญหา</th><th class="num">กำลังช่วยเหลือ</th></tr></thead><tbody>
+      ${r.classes.map(x => `<tr><td><b>${esc(x.class)}</b></td><td>${esc(x.teachers || '-')}</td><td class="num">${x.total}</td>${x.g.map(v => `<td class="num">${v}</td>`).join('')}<td class="num">${x.open}</td></tr>`).join('')}
+      <tr class="hvtot"><td colspan="2">รวม</td><td class="num">${T.n}</td>${T.g.map(v => `<td class="num">${v}</td>`).join('')}<td class="num">${T.open}</td></tr></tbody></table>
+      <h4 class="ch4">ผลการคัดกรองรายด้าน</h4><table class="hvpt"><thead><tr><th>ด้าน</th><th class="num">ปกติ</th><th class="num">เสี่ยง</th><th class="num">มีปัญหา</th><th class="num">ยังไม่มีข้อมูล</th></tr></thead><tbody>${r.dims.map(d => `<tr><td>${esc(d[1])}</td>${r.dimTot[d[0]].map(v => `<td class="num">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      ${r.urgent.length ? `<h4 class="ch4">นักเรียนกลุ่มมีปัญหา (${r.urgent.length} คน)</h4><table class="hvpt"><thead><tr><th>ชื่อ - สกุล</th><th>ห้อง</th><th>ด้านที่มีปัญหา</th><th>การช่วยเหลือ</th></tr></thead><tbody>${r.urgent.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.class)}</td><td class="hvpw">${esc(u.why.join(', '))}</td><td>${u.open ? 'กำลังช่วยเหลือ' : 'ยังไม่มีบันทึก'}</td></tr>`).join('')}</tbody></table>` : ''}
+      <div class="rpsig">${sigBox(['', 'หัวหน้างานระบบดูแลช่วยเหลือนักเรียน'])}${sigBox(['', 'ผู้อำนวยการโรงเรียน'])}</div></div>`;
+  } else if (k === 'schoolsdq') {
+    const r = c.ov || await call('careOverview'); title = 'SDQ EQ ทั้งโรงเรียน';
+    const sum = key => r.classes.reduce((a, x) => x[key].map((v, i) => (a[i] || 0) + v), []);
+    const S1 = sum('sdq'), E1 = sum('eq');
+    body = `<div class="card rp hvps">${rpHead('สรุปผลการประเมิน SDQ และ EQ ทั้งโรงเรียน', 'รอบ ' + esc(r.round))}
+      <table class="hvpt"><thead><tr><th rowspan="2">ห้อง</th><th class="num" rowspan="2">นักเรียน</th><th class="num" colspan="4">SDQ (ภาพรวม)</th><th class="num" colspan="3">EQ</th>${r.showPhq ? '<th class="num" rowspan="2">ซึมเศร้า<br>ระดับปานกลาง+</th>' : ''}</tr><tr><th class="num">ปกติ</th><th class="num">เสี่ยง</th><th class="num">มีปัญหา</th><th class="num">ยังไม่ประเมิน</th><th class="num">ปกติ</th><th class="num">ควรพัฒนา</th><th class="num">ยังไม่ประเมิน</th></tr></thead><tbody>
+      ${r.classes.map(x => `<tr><td><b>${esc(x.class)}</b></td><td class="num">${x.total}</td>${x.sdq.map(v => `<td class="num">${v}</td>`).join('')}${x.eq.map(v => `<td class="num">${v}</td>`).join('')}${r.showPhq ? `<td class="num">${x.phq}</td>` : ''}</tr>`).join('')}
+      <tr class="hvtot"><td>รวม</td><td class="num">${r.classes.reduce((a, x) => a + x.total, 0)}</td>${S1.map(v => `<td class="num">${v}</td>`).join('')}${E1.map(v => `<td class="num">${v}</td>`).join('')}${r.showPhq ? `<td class="num">${r.classes.reduce((a, x) => a + x.phq, 0)}</td>` : ''}</tr></tbody></table>
+      <p class="cnote">SDQ ใช้ผลฉบับครูเป็นหลัก ถ้าไม่มีใช้ฉบับนักเรียน และฉบับผู้ปกครองตามลำดับ</p>
+      <div class="rpsig">${sigBox(['', 'หัวหน้างานระบบดูแลช่วยเหลือนักเรียน'])}${sigBox(['', 'ผู้อำนวยการโรงเรียน'])}</div></div>`;
+  }
+  $('#main').innerHTML = `<div class="head noprint"><div><button class="btn sec sm" id="cpx">‹ กลับ</button></div><div class="bar"><span class="hvpn">${esc(title)}</span><button class="btn" id="cpgo">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div></div>${body}`;
+  $('#cpx').onclick = back; $('#cpgo').onclick = hvDoPrint;
 }
 
 /* ===================== ตารางสอนรายสัปดาห์ (หน้าแรกของครู) ===================== */
@@ -2325,6 +2574,7 @@ async function pHv() {
   const c = S.ctx, mgr = ['admin', 'exec', 'academic'].indexOf(S.me.role) >= 0;
   if (c.sid) return hvForm();
   if (c.report) return hvReport();
+  if (c.print) return hvPrintPage();
   if (mgr && !c.class) return hvSummaryPage();
   const r = await call('hvList', { term: c.term || '', class: c.class || '' });
   c.term = r.term; c.class = r.class;
@@ -2340,7 +2590,7 @@ async function pHv() {
     <div class="card kpi amb"><small>เสี่ยง / มีปัญหา</small><b>${r.rows.filter(x => x.risk === 'เสี่ยง').length} / ${r.rows.filter(x => x.risk === 'มีปัญหา').length}</b></div></div>
   <div class="card" style="margin-top:14px"><div class="pbar"><i style="width:${pct}%"></i></div>
     <div class="tthead" style="margin-top:12px"><div class="seg">${[['all', 'ทั้งหมด'], ['todo', 'ยังไม่เยี่ยม'], ['done', 'เยี่ยมแล้ว'], ['risk', 'เสี่ยง/มีปัญหา']].map(x => `<button class="${flt === x[0] ? 'on' : ''}" data-hvf="${x[0]}">${x[1]}</button>`).join('')}</div>
-    <div class="bar"><button class="btn sec sm" id="hvinv">📨 ข้อความชวนผู้ปกครองกรอก</button>${pts.length ? '<button class="btn sec sm" id="hvmapb">🗺️ แผนที่บ้านนักเรียน</button>' : ''}</div></div>
+    <div class="bar"><button class="btn sm" id="hvprt">🖨️ พิมพ์รายงาน</button><button class="btn sec sm" id="hvinv">📨 ข้อความชวนผู้ปกครองกรอก</button>${pts.length ? '<button class="btn sec sm" id="hvmapb">🗺️ แผนที่บ้านนักเรียน</button>' : ''}</div></div>
     <div id="hvmap" class="hvmap" style="display:none"></div>
     <div class="hvl">${rows.map(x => { const st = HV_ST[x.status] || HV_ST['']; return `<div class="hvi"><div class="hvn">${x.no || ''}</div><div class="hvb"><b>${esc(x.name)}</b><div class="hvt"><span class="badge ${st[1]}">${st[0]}</span>${x.parent && x.status !== 'parent' ? '<span class="badge sky">ผู้ปกครองกรอกแล้ว</span>' : ''}${riskBadge(x.status === 'done' ? x.risk : '')}${x.photos ? `<span class="badge">📷 ${x.photos}</span>` : ''}${x.visitDate ? `<small>${esc(thDate(x.visitDate))}</small>` : ''}</div></div>
       <div class="hva">${x.status === 'done' ? `<button class="btn sec sm" data-hvrep="${esc(x.id)}">รายงาน</button>` : ''}<button class="btn sm ${x.status === 'done' ? 'sec' : ''}" data-hvopen="${esc(x.id)}">${x.status === 'done' ? 'แก้ไข' : 'บันทึก'}</button></div></div>`; }).join('') || '<div class="empty">ไม่มีรายการ</div>'}</div></div>`;
@@ -2351,6 +2601,7 @@ async function pHv() {
   document.querySelectorAll('[data-hvopen]').forEach(b => b.onclick = () => { c.sid = b.dataset.hvopen; run(pHv, 'bar'); });
   document.querySelectorAll('[data-hvrep]').forEach(b => b.onclick = () => { c.report = b.dataset.hvrep; run(pHv, 'bar'); });
   if ($('#hvmapb')) $('#hvmapb').onclick = () => { const el = $('#hvmap'); el.style.display = el.style.display === 'none' ? '' : 'none'; if (el.style.display === '' && !el.dataset.on) { el.dataset.on = 1; run(() => pointsMap(el, pts.map(p => ({ ...p, class: r.class, risk: p.risk })))); } };
+  $('#hvprt').onclick = () => hvPrintMenu(r.class, r.term);
   $('#hvinv').onclick = () => {
     const txt = `เรียนผู้ปกครองนักเรียนห้อง ${r.class}\nครูที่ปรึกษาจะออกเยี่ยมบ้านนักเรียน ภาคเรียนที่ ${r.term} ขอความร่วมมือกรอกข้อมูลครอบครัวล่วงหน้าในระบบ KW-care (ใช้เวลาประมาณ 5 นาที)\n1) เข้า ${location.origin + location.pathname}\n2) ชื่อผู้ใช้ = p ตามด้วยรหัสนักเรียน (เช่น p05226) รหัสผ่านตามที่โรงเรียนแจก\n3) เลือกเมนู "ข้อมูลเยี่ยมบ้าน" กรอกแล้วกดบันทึก\nข้อมูลเป็นความลับ ใช้เพื่อการดูแลช่วยเหลือนักเรียนเท่านั้น ขอบคุณครับ/ค่ะ`;
     Swal.fire({ title: 'ข้อความชวนผู้ปกครอง', html: `<textarea id="invt" style="width:100%;height:210px;font:14px Sarabun,sans-serif;padding:8px;border-radius:10px;border:1px solid #ddd">${esc(txt)}</textarea>`, confirmButtonText: 'คัดลอกข้อความ', confirmButtonColor: '#1e3a5f', showCancelButton: true, cancelButtonText: 'ปิด',
@@ -2364,7 +2615,7 @@ async function hvSummaryPage() {
   const T = r.classes.reduce((a, x) => { ['total', 'done', 'parent', 'normal', 'risk', 'problem'].forEach(k => a[k] += x[k]); return a; }, { total: 0, done: 0, parent: 0, normal: 0, risk: 0, problem: 0 });
   const pct = T.total ? Math.round(T.done * 100 / T.total) : 0;
   $('#main').innerHTML = `<div class="head"><div><h2>🏡 เยี่ยมบ้าน · ภาพรวม</h2><p>ภาคเรียนที่ ${esc(r.term)} · ทั้งโรงเรียน</p></div>
-    <div class="bar"><label class="f">ภาคเรียน<select id="hvterm">${termOpts(r.terms, r.term)}</select></label><button class="btn sec sm" id="hvcsv">ดาวน์โหลด CSV</button></div></div>
+    <div class="bar"><label class="f">ภาคเรียน<select id="hvterm">${termOpts(r.terms, r.term)}</select></label><button class="btn sm" id="hvsprt">🖨️ พิมพ์สรุป</button><button class="btn sec sm" id="hvcsv">ดาวน์โหลด CSV</button></div></div>
   <div class="grid g4">
     <div class="card kpi grn"><small>เยี่ยมแล้ว</small><b>${T.done}/${T.total} <span style="font-size:15px">(${pct}%)</span></b></div>
     <div class="card kpi" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><small>ผู้ปกครองกรอกข้อมูลแล้ว</small><b>${T.parent}</b></div>
@@ -2378,6 +2629,7 @@ async function hvSummaryPage() {
   $('#hvterm').onchange = e => { c.term = e.target.value; run(pHv, 'bar'); };
   document.querySelectorAll('[data-hvcls]').forEach(t => t.onclick = () => { c.class = t.dataset.hvcls; run(pHv, 'bar'); });
   document.querySelectorAll('[data-hvrep2]').forEach(t => t.onclick = () => { const [id, cl] = t.dataset.hvrep2.split('|'); c.class = cl; c.report = id; run(pHv, 'bar'); });
+  $('#hvsprt').onclick = () => hvSummaryPrint(r);
   $('#hvcsv').onclick = () => csvDown('เยี่ยมบ้าน-' + r.term.replace('/', '-') + '.csv', [['ห้อง', 'ครูที่ปรึกษา', 'นักเรียน', 'เยี่ยมแล้ว', 'ผู้ปกครองกรอก', 'ปกติ', 'เสี่ยง', 'มีปัญหา']].concat(r.classes.map(x => [x.class, x.teachers, x.total, x.done, x.parent, x.normal, x.risk, x.problem])));
   if (r.points.length) pointsMap($('#hvmap'), r.points).catch(e => { $('#hvmap').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
   else $('#hvmap').innerHTML = '<div class="empty">ยังไม่มีการปักหมุดบ้านนักเรียน</div>';
@@ -2467,19 +2719,77 @@ function hvValue(f, v) {
   const X = (Array.isArray(f[3]) ? f[4] : f[3]) || {};
   return (typeof v === 'number' ? v.toLocaleString('th-TH') : String(v)) + (X.u ? ' ' + X.u : '');
 }
-async function hvReport() {
-  const c = S.ctx, r = await call('hvGet', { studentId: c.report, term: c.term || '' }), rec = r.rec || { data: {}, photos: [] }, st = r.student, d = rec.data, k = hvRisk(d);
+/** แบบบันทึกเยี่ยมบ้าน 1 คน (ใช้ทั้งหน้ารายงานรายคนและพิมพ์ทั้งห้อง) · map = แสดงแผนที่ (เฉพาะรายคน) */
+function hvRepHtml(st, rec, term, map) {
+  rec = rec || { data: {}, photos: [] }; const d = rec.data || {}, k = hvRisk(d);
   const sec = s => { const rows = s.f.map(f => [f[1], hvValue(f, d[f[0]])]).filter(x => x[1]); return rows.length ? `<div class="rps"><h4>${s.t}</h4><table>${rows.map(x => `<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</table></div>` : ''; };
-  $('#main').innerHTML = `<div class="head noprint"><div><button class="btn sec sm" id="rpx">‹ กลับ</button></div><div class="bar"><button class="btn" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div></div>
-  <div class="card rp"><div class="rph"><div class="logo"></div><div><h2>แบบบันทึกการเยี่ยมบ้านนักเรียน</h2><p>${esc(S.boot.school)} · ภาคเรียนที่ ${esc(r.term)}</p></div></div>
-    <div class="rpi"><div><b>${esc(st.name)}</b><br>ห้อง ${esc(st.class)} เลขที่ ${st.no} · รหัส ${esc(st.id)}</div><div>วันที่เยี่ยมบ้าน: <b>${rec.visitDate ? esc(thDate(rec.visitDate)) : '-'}</b><br>ผลคัดกรอง: ${riskBadge(rec.risk || k.auto)}${d.t_urgent === 'ต้องการความช่วยเหลือเร่งด่วน' ? ' <span class="badge red">ต้องการความช่วยเหลือเร่งด่วน</span>' : ''}</div></div>
+  const ph = (rec.photos || []).filter(p => p.url);
+  return `<div class="card rp"><div class="rph"><div class="logo"></div><div><h2>แบบบันทึกการเยี่ยมบ้านนักเรียน</h2><p>${esc(S.boot.school)} · ภาคเรียนที่ ${esc(term)}</p></div></div>
+    <div class="rpi"><div><b>${esc(st.name)}</b><br>ห้อง ${esc(st.class)} เลขที่ ${st.no} · รหัส ${esc(st.id)}</div><div>วันที่เยี่ยมบ้าน: <b>${rec.visitDate ? esc(thDate(rec.visitDate)) : '-'}</b><br>ผลคัดกรอง: ${riskBadge(rec.risk || k.auto)}${d.t_urgent === 'ต้องการความช่วยเหลือเร่งด่วน' ? ' <span class="badge red">เร่งด่วน</span>' : ''}</div></div>
     ${HVF.map(sec).join('')}
     ${k.problem.length || k.risk.length ? `<div class="rps"><h4>ปัจจัยเสี่ยงที่พบ</h4><ul>${k.problem.concat(k.risk).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-    ${rec.photos.length ? `<div class="rps"><h4>รูปถ่ายการเยี่ยมบ้าน</h4><div class="rpph">${rec.photos.filter(p => p.url).map(p => `<figure><img src="${esc(p.url)}" alt=""><figcaption>${esc(p.label || HV_PHOTO[p.slot] || '')}</figcaption></figure>`).join('')}</div></div>` : ''}
-    ${rec.lat != null ? `<div class="rps"><h4>ตำแหน่งบ้าน</h4><p>พิกัด ${rec.lat.toFixed(6)}, ${rec.lng.toFixed(6)} · <a href="${gmap(rec.lat, rec.lng)}" target="_blank" rel="noopener">เปิดใน Google Maps</a></p><div id="rpmap" class="hvmap" style="height:260px"></div></div>` : ''}
+    ${ph.length ? `<div class="rps"><h4>รูปถ่ายการเยี่ยมบ้าน</h4><div class="rpph">${ph.map(p => `<figure><img src="${esc(p.url)}" alt=""><figcaption>${esc(p.label || HV_PHOTO[p.slot] || '')}</figcaption></figure>`).join('')}</div></div>` : ''}
+    ${rec.lat != null ? `<div class="rps"><h4>ตำแหน่งบ้าน</h4><p>พิกัด ${(+rec.lat).toFixed(6)}, ${(+rec.lng).toFixed(6)}<span class="noprint"> · <a href="${gmap(rec.lat, rec.lng)}" target="_blank" rel="noopener">เปิดใน Google Maps</a></span></p>${map ? '<div id="rpmap" class="hvmap" style="height:260px"></div>' : ''}</div>` : ''}
     <div class="rpsig"><div>ลงชื่อ ...................................... ผู้ปกครอง<br>(......................................)</div><div>ลงชื่อ ...................................... ครูที่ปรึกษา<br>(${esc(rec.teacherName || '......................................')})</div></div></div>`;
+}
+async function hvReport() {
+  const c = S.ctx, r = await call('hvGet', { studentId: c.report, term: c.term || '' }), rec = r.rec || { data: {}, photos: [] };
+  $('#main').innerHTML = `<div class="head noprint"><div><button class="btn sec sm" id="rpx">‹ กลับ</button></div><div class="bar"><button class="btn" id="rpgo">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div></div>
+  ${hvRepHtml(r.student, rec, r.term, true)}`;
   $('#rpx').onclick = () => { c.report = ''; run(pHv, 'bar'); };
+  $('#rpgo').onclick = hvDoPrint;
   if (rec.lat != null) mapIn($('#rpmap'), [rec.lat, rec.lng], 16).then(m => window.L.marker([rec.lat, rec.lng], { icon: hvPin() }).addTo(m)).catch(() => {});
+}
+/** รอรูปโหลดครบก่อนสั่งพิมพ์ */
+async function hvDoPrint() {
+  const im = Array.from(document.querySelectorAll('#main img')).filter(x => !x.complete);
+  if (im.length) { toast.fire({ icon: 'info', title: 'กำลังโหลดรูป ' + im.length + ' รูป...' }); await Promise.race([Promise.all(im.map(x => new Promise(ok => { x.onload = x.onerror = ok; }))), new Promise(ok => setTimeout(ok, 15000))]); }
+  window.print();
+}
+/** เลือกรูปแบบรายงานที่จะพิมพ์ (ห้องเดียว) */
+async function hvPrintMenu(cls, term) {
+  const q = await Swal.fire({ title: '🖨️ พิมพ์รายงานเยี่ยมบ้าน', html: `<div class="hvpm">
+    <label><input type="radio" name="hvpm" value="sum" checked><span><b>สรุปผลการเยี่ยมบ้านทั้งห้อง</b><small>ตารางรายชื่อทั้งห้อง วันที่เยี่ยม ผลคัดกรอง ปัจจัยเสี่ยง พร้อมช่องลงชื่อ (1-2 แผ่น)</small></span></label>
+    <label><input type="radio" name="hvpm" value="all"><span><b>แบบบันทึกรายคน ทุกคนที่เยี่ยมแล้ว</b><small>คนละแผ่น พร้อมรูปถ่ายการเยี่ยมบ้าน</small></span></label>
+    <label><input type="radio" name="hvpm" value="nop"><span><b>แบบบันทึกรายคน (ไม่มีรูป)</b><small>คนละแผ่น ประหยัดหมึก โหลดเร็ว</small></span></label></div>`,
+    showCancelButton: true, confirmButtonText: 'ดูตัวอย่างก่อนพิมพ์', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5', preConfirm: () => document.querySelector('[name=hvpm]:checked').value });
+  if (!q.isConfirmed) return;
+  Object.assign(S.ctx, { print: q.value, class: cls, term: term }); run(pHv, 'bar');
+}
+async function hvPrintPage() {
+  const c = S.ctx, mode = c.print, r = await call('hvClassPrint', { class: c.class, term: c.term || '', photos: mode === 'all' });
+  const L = r.list, done = L.filter(x => x.rec && x.rec.status === 'done');
+  let body;
+  if (mode === 'sum') {
+    const cnt = { ปกติ: 0, เสี่ยง: 0, มีปัญหา: 0 }; let urg = 0;
+    const rows = L.map(x => { const rec = x.rec, ok = rec && rec.status === 'done', d = rec ? rec.data || {} : {}, k = hvRisk(d), lv = ok ? (rec.risk || k.auto) : '';
+      if (lv in cnt) cnt[lv]++; const u = ok && d.t_urgent === 'ต้องการความช่วยเหลือเร่งด่วน'; if (u) urg++;
+      const why = ok ? k.problem.concat(k.risk) : [];
+      return `<tr><td class="num">${x.student.no || ''}</td><td>${esc(x.student.name)}</td><td>${ok ? esc(thDate(rec.visitDate)) : '<span class="hvpx">ยังไม่เยี่ยม</span>'}</td><td>${lv ? riskBadge(lv) : '-'}${u ? ' <span class="badge red">เร่งด่วน</span>' : ''}</td><td class="hvpw">${esc(why.join(' · ')) || (ok ? '-' : '')}</td></tr>`; }).join('');
+    const n = L.length, pct = n ? Math.round(done.length * 100 / n) : 0;
+    body = `<div class="card rp hvps"><div class="rph"><div class="logo"></div><div><h2>สรุปผลการเยี่ยมบ้านนักเรียน ห้อง ${esc(r.class)}</h2><p>${esc(S.boot.school)} · ภาคเรียนที่ ${esc(r.term)}</p></div></div>
+      <div class="hvpk"><div><small>นักเรียนทั้งหมด</small><b>${n}</b></div><div><small>เยี่ยมแล้ว</small><b>${done.length} <i>(${pct}%)</i></b></div><div><small>ปกติ</small><b>${cnt['ปกติ']}</b></div><div><small>เสี่ยง</small><b>${cnt['เสี่ยง']}</b></div><div><small>มีปัญหา</small><b>${cnt['มีปัญหา']}</b></div><div><small>ต้องช่วยเร่งด่วน</small><b>${urg}</b></div></div>
+      <table class="hvpt"><colgroup><col style="width:7%"><col style="width:31%"><col style="width:16%"><col style="width:14%"><col></colgroup><thead><tr><th class="num">เลขที่</th><th>ชื่อ - สกุล</th><th>วันที่เยี่ยมบ้าน</th><th>ผลคัดกรอง</th><th>ปัจจัยเสี่ยง / ข้อสังเกต</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="rpsig hvsig3"><div>ลงชื่อ ......................................<br>(${esc(r.teachers[0] || '......................................')})<br>ครูที่ปรึกษา</div>${r.teachers[1] ? `<div>ลงชื่อ ......................................<br>(${esc(r.teachers[1])})<br>ครูที่ปรึกษา</div>` : ''}<div>ลงชื่อ ......................................<br>(......................................)<br>หัวหน้างานระบบดูแลช่วยเหลือนักเรียน</div><div>ลงชื่อ ......................................<br>(......................................)<br>ผู้อำนวยการโรงเรียน</div></div></div>`;
+  } else body = done.length ? done.map(x => hvRepHtml(x.student, x.rec, r.term, false)).join('') : '<div class="card"><div class="empty">ห้องนี้ยังไม่มีนักเรียนที่บันทึกเยี่ยมบ้านเสร็จแล้ว</div></div>';
+  $('#main').innerHTML = `<div class="head noprint"><div><button class="btn sec sm" id="hvpx">‹ กลับ</button></div><div class="bar"><span class="hvpn">${mode === 'sum' ? 'สรุปทั้งห้อง ' + L.length + ' คน' : 'แบบบันทึก ' + done.length + ' คน (คนละแผ่น)'}</span><button class="btn" id="hvpgo">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div></div>${body}`;
+  $('#hvpx').onclick = () => { c.print = ''; run(pHv, 'bar'); };
+  $('#hvpgo').onclick = hvDoPrint;
+}
+/** พิมพ์ภาพรวมเยี่ยมบ้านทั้งโรงเรียน (ผู้บริหาร) */
+function hvSummaryPrint(r) {
+  const T = r.classes.reduce((a, x) => { ['total', 'done', 'parent', 'normal', 'risk', 'problem'].forEach(k => a[k] += x[k]); return a; }, { total: 0, done: 0, parent: 0, normal: 0, risk: 0, problem: 0 });
+  const w = document.createElement('div'); w.className = 'hvsprint';
+  w.innerHTML = `<div class="card rp hvps"><div class="rph"><div class="logo"></div><div><h2>สรุปผลการเยี่ยมบ้านนักเรียนทั้งโรงเรียน</h2><p>${esc(S.boot.school)} · ภาคเรียนที่ ${esc(r.term)} · ข้อมูล ณ ${esc(thDate(S.boot.today))}</p></div></div>
+    <div class="hvpk"><div><small>นักเรียนทั้งหมด</small><b>${T.total}</b></div><div><small>เยี่ยมแล้ว</small><b>${T.done} <i>(${T.total ? Math.round(T.done * 100 / T.total) : 0}%)</i></b></div><div><small>ปกติ</small><b>${T.normal}</b></div><div><small>เสี่ยง</small><b>${T.risk}</b></div><div><small>มีปัญหา</small><b>${T.problem}</b></div><div><small>ผู้ปกครองกรอกเอง</small><b>${T.parent}</b></div></div>
+    <table class="hvpt"><thead><tr><th>ห้อง</th><th>ครูที่ปรึกษา</th><th class="num">นักเรียน</th><th class="num">เยี่ยมแล้ว</th><th class="num">ร้อยละ</th><th class="num">ปกติ</th><th class="num">เสี่ยง</th><th class="num">มีปัญหา</th></tr></thead><tbody>
+    ${r.classes.map(x => `<tr><td><b>${esc(x.class)}</b></td><td>${esc(x.teachers || '-')}</td><td class="num">${x.total}</td><td class="num">${x.done}</td><td class="num">${x.total ? Math.round(x.done * 100 / x.total) : 0}</td><td class="num">${x.normal}</td><td class="num">${x.risk}</td><td class="num">${x.problem}</td></tr>`).join('')}
+    <tr class="hvtot"><td colspan="2">รวม</td><td class="num">${T.total}</td><td class="num">${T.done}</td><td class="num">${T.total ? Math.round(T.done * 100 / T.total) : 0}</td><td class="num">${T.normal}</td><td class="num">${T.risk}</td><td class="num">${T.problem}</td></tr></tbody></table>
+    ${r.cases.length ? `<h4 style="margin:14px 0 6px;color:#4338ca">นักเรียนที่ต้องช่วยเหลือ (${r.cases.length} คน)</h4><table class="hvpt"><thead><tr><th>ชื่อ - สกุล</th><th>ห้อง</th><th>ผลคัดกรอง</th><th>ปัจจัยเสี่ยง</th></tr></thead><tbody>${r.cases.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.class)}</td><td>${riskBadge(x.risk)}${x.urgent ? ' <span class="badge red">เร่งด่วน</span>' : ''}</td><td class="hvpw">${esc((x.why || []).join(' · '))}</td></tr>`).join('')}</tbody></table>` : ''}
+    <div class="rpsig"><div>ลงชื่อ ......................................<br>(......................................)<br>หัวหน้างานระบบดูแลช่วยเหลือนักเรียน</div><div>ลงชื่อ ......................................<br>(......................................)<br>ผู้อำนวยการโรงเรียน</div></div></div>`;
+  document.body.appendChild(w); document.body.classList.add('hvsp');
+  const done = () => { document.body.classList.remove('hvsp'); w.remove(); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done); window.print(); setTimeout(() => { if (!matchMedia('print').matches) done(); }, 1500);
 }
 
 /** ผู้ปกครองกรอกข้อมูลเยี่ยมบ้านล่วงหน้า */

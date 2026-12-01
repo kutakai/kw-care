@@ -50,7 +50,7 @@ h1,h2,h3{margin:0;color:var(--navy)}
 .srow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #eef2f8;flex-wrap:wrap}
 .srow:last-child{border:0}
 .srow .no{width:26px;color:var(--mut);text-align:right;font-size:14px}
-.srow .nm{flex:1;min-width:150px}
+.srow .nm{flex:1;min-width:150px}.srow .nm .ncl{margin-left:6px;font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .sb{display:flex;gap:4px}
 .sb button{width:42px;height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:14px;color:#4b5563}
 .sb button.P.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -346,10 +346,22 @@ tr.click:hover{background:#f5f3ff}
 .tg.late{background:linear-gradient(160deg,#ef4444,#c81e1e)}
 .tg.soon{background:#94a3b8;cursor:default}
 .tg.away{background:repeating-linear-gradient(135deg,#e2e8f0 0 6px,#cbd5e1 6px 12px);color:#475569;cursor:default}
+.tg small.cd{font-weight:700;opacity:1;font-size:10px;letter-spacing:.2px;background:rgba(255,255,255,.2);border-radius:5px;padding:0 4px;margin:1px 0}
 .tg.club.soon{background:linear-gradient(160deg,#c4b5fd,#a78bfa)}.tg.club em{font-size:10px;background:none;top:1px;right:2px}
 .tg.sel{outline:3px solid #4338ca;outline-offset:1px;box-shadow:0 0 0 6px rgba(99,102,241,.25)}
 .lg.soon::before{background:#94a3b8}.lg.subx::before{background:#fff;border:1px solid #c4b5fd}
 .tgswipe{display:none;margin:4px 0 0;font-size:12px;color:var(--mut);text-align:center}@media(max-width:700px){.tgswipe{display:block}}
+.cal-sum{font-size:13px;color:var(--mut);margin:8px 0 6px}.cal-sum b{color:var(--navy)}
+.cal{max-height:48vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.cal-row{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.cal-row.off{background:#fff7ed;border-color:#fed7aa}
+.cal-nm{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cal-nm>span{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2ff;color:#4338ca;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cal-nm b{display:block;font-size:15px;color:var(--navy);line-height:1.3}.cal-nm small{display:block;font-size:12px;color:var(--mut)}
+.cal-bt{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-bt button{border:1px solid #e0e7ff;background:#f5f7ff;color:#3730a3;border-radius:9px;padding:7px 0;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.cal-bt button.on{color:#fff;border-color:transparent;font-weight:700}
+.cal-bt .cal-P.on{background:#16a34a}.cal-bt .cal-A.on{background:#dc2626}.cal-bt .cal-L.on,.cal-bt .cal-K.on{background:#0284c7}.cal-bt .cal-S.on{background:#f59e0b}.cal-bt .cal-T.on{background:#7c2d12}.cal-bt .cal-E.on{background:#7c3aed}
+@media(max-width:480px){.cal-bt{grid-template-columns:repeat(4,1fr)}.cal-bt button{padding:8px 0;font-size:14px}}
 .tghint{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
 @media(min-width:901px){.tgt{border-spacing:5px}.tgt col.tgday{width:74px}.tgt col.tghr{width:46px}.tgt td{height:64px}.tg{min-height:60px;border-radius:12px}.tg b{font-size:16px}.tg small{font-size:12px}.tg em{font-size:10px;line-height:15px}.tgt tbody th span{font-size:16px}.tgt tbody th small{font-size:12px}.tgt thead th{font-size:14px}}
 @media(max-width:700px){.tgt{border-spacing:4px;width:auto;min-width:calc(56px + 34px*2 + 64px*var(--np,8) + 40px)}.tgt col.tgday{width:56px}.tgt col.tghr{width:34px}.tgt col:not(.tgday):not(.tghr){width:64px}.tgt td{height:62px}.tgt tbody th{position:sticky;left:0;z-index:2;box-shadow:4px 0 6px -4px rgba(15,23,42,.18)}.tgt tbody tr.today th{z-index:3}.tg{padding:3px 2px;border-radius:9px;min-height:58px}.tg b{font-size:15px;letter-spacing:-.2px}.tg small{font-size:10.5px}.tg em{font-size:7.5px;padding:0 2px;line-height:11px;border-radius:0 7px 0 5px}.tgt tbody th span{font-size:13px}.tgt tbody th small{font-size:9px}.tgt thead th{font-size:12px}.tgt thead th.hrh{font-size:9.5px}.tg.hr b{font-size:12px}}
@@ -541,9 +553,9 @@ async function go(page, ctx) {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-nav],[data-go],[data-prof],[data-act],[data-slot],[data-tr],[data-clubatt]'); if (!t) return;
   if (t.dataset.nav) go(t.dataset.nav);
-  else if (t.dataset.slot) { const c = S.ctx; c.type = t.dataset.slot; if (c.type === 'period') c.period = +t.dataset.p; c.class = t.dataset.class; if (S.me.role === 'admin') drawBar(); drawMyDay(false); loadRoster(true); window.scrollTo(0, document.getElementById('roster').offsetTop - 80); }
+  else if (t.dataset.slot) { const c = S.ctx; c.type = t.dataset.slot; if (c.type === 'period' || c.type === 'club') c.period = +t.dataset.p; c.class = t.dataset.class; if (S.me.role === 'admin') drawBar(); drawMyDay(false); loadRoster(true); window.scrollTo(0, document.getElementById('roster').offsetTop - 80); }
   else if (t.dataset.tr) teacherDetail(+t.dataset.tr);
-  else if (t.dataset.clubatt) clubAttend(t.dataset.clubatt, t.dataset.cdate || S.ctx.date);
+  else if (t.dataset.clubatt) { if (S.me.role === 'admin' || S.page !== 'check' && S.page !== 'dash') clubAttend(t.dataset.clubatt, t.dataset.cdate || S.ctx.date); else go('check', { type: 'club', class: t.dataset.clubatt, period: 8, date: t.dataset.cdate || (S.page === 'check' && S.ctx.date) || S.boot.today }); }
   else if (t.dataset.go) go(t.dataset.go, { class: t.dataset.class, type: t.dataset.type || 'flag', period: +t.dataset.p || 1 });
   else if (t.dataset.prof) run(() => profile(t.dataset.prof));
   else if (t.dataset.act === 'out') { call('noop').catch(() => {}); logout(); }
@@ -619,6 +631,7 @@ function daySlots(d) {
   const o = [], h = d.homeroom;
   if (h) o.push({ type: 'flag', period: 0, class: h.class, label: 'เช้า', sub: h.class + ' · ที่ปรึกษา', done: !!h.flag });
   (d.slots || []).forEach(x => o.push({ type: 'period', period: x.period, class: x.class, label: 'คาบ ' + x.period, sub: x.class + ' · ' + (x.sub ? '🔁 สอนแทน ' + (x.absentName || '') : (x.subject || '')), done: !!x.checked }));
+  (d.clubs || []).forEach(x => o.push({ type: 'club', period: x.period, class: x.id, label: 'ชุมนุม', sub: x.name, done: !!x.checked }));
   if (h) o.push({ type: 'eve', period: 0, class: h.class, label: 'เย็น', sub: h.class + ' · ที่ปรึกษา', done: !!h.eve });
   return o;
 }
@@ -642,10 +655,10 @@ async function drawMyDay(reload) {
   const L = daySlots(c.day), cb = c.day.clubs || [];
   if (!L.length && !cb.length) { el.innerHTML = adm ? '' : '<div class="card" style="margin-bottom:14px"><h3>คาบของฉัน · ' + thDate(c.date) + '</h3><div class="empty">' + esc(noSlotMsg(c.day)) + '</div></div>'; return; }
   let wk = null; try { wk = await call('myWeek', { date: c.date }); } catch (e) {}
-  el.innerHTML = wk ? `<div class="card" style="margin-bottom:14px"><div class="tthead"><h3>📅 ตารางสอนของฉัน</h3><small style="color:var(--mut)">กำลังเช็ค: <b>${esc(c.type === 'period' ? 'คาบ ' + c.period : c.type === 'flag' ? 'เช้า' : 'ก่อนกลับ')} ${esc(c.class || '')}</b> · ${thDate(c.date)}</small></div>${TT_LEGEND}${ttGrid(wk, { date: c.date, type: c.type, period: c.period, class: c.class })}
+  el.innerHTML = wk ? `<div class="card" style="margin-bottom:14px"><div class="tthead"><h3>📅 ตารางสอนของฉัน</h3><small style="color:var(--mut)">กำลังเช็ค: <b>${esc(c.type === 'club' ? 'ชุมนุม ' + ((cb.find(x => x.id === c.class) || {}).name || '') : (c.type === 'period' ? 'คาบ ' + c.period : c.type === 'flag' ? 'เช้า' : 'ก่อนกลับ') + ' ' + (c.class || ''))}</b> · ${thDate(c.date)}</small></div>${TT_LEGEND}${ttGrid(wk, { date: c.date, type: c.type, period: c.period, class: c.class })}
     ${cb.length && !clubsInGrid(wk) ? `<div class="slotbox" style="margin-top:10px">${cb.map(x => `<button class="chip ${x.checked ? 'done' : 'wait'}" data-clubatt="${esc(x.id)}"><b>ชุมนุม คาบ ${x.period}${x.checked ? ' ✓' : ''}</b><small>${esc(x.name)}</small></button>`).join('')}</div>` : ''}</div>` : `<div class="card" style="margin-bottom:14px"><h3>คาบของฉัน · ${thDate(c.date)}</h3><div class="slotbox" style="margin-top:10px">
     ${L.map(x => `<button class="chip ${x.done ? 'done' : 'wait'} ${slotSel(c, x) ? 'sel' : ''}" data-slot="${x.type}" data-p="${x.period}" data-class="${esc(x.class)}"><b>${x.label}${x.done ? ' ✓' : ''}</b><small>${esc(x.sub)}</small></button>`).join('')}
-    ${cb.map(x => `<button class="chip ${x.checked ? 'done' : 'wait'}" data-clubatt="${esc(x.id)}"><b>ชุมนุม คาบ ${x.period}${x.checked ? ' ✓' : ''}</b><small>${esc(x.name)}</small></button>`).join('')}</div></div>`;
+    </div></div>`;
   ttScroll();
 }
 function drawBar() {
@@ -670,6 +683,13 @@ function drawBar() {
 async function loadRoster(wrap) {
   const c = S.ctx;
   const fn = async () => {
+    if (c.type === 'club') {
+      const r = await call('clubAttGet', { id: c.class, date: c.date });
+      c.clubName = r.club.name; c.roster = r.list.map((x, i) => ({ id: x.id, no: i + 1, prefix: '', name: x.name, cls: x.class }));
+      c.saved = r.checked ? { by: r.by || '', ts: r.ts || '' } : null; c.cur = {};
+      Object.keys(r.exceptions || {}).forEach(id => c.cur[id] = { s: r.exceptions[id].s, n: r.exceptions[id].n || '' });
+      drawRoster(); return;
+    }
     const [ro, att] = await Promise.all([call('roster', { class: c.class }), call('getAtt', { date: c.date, type: c.type, period: c.period, class: c.class })]);
     c.roster = ro; c.saved = att; c.cur = {};
     if (att) Object.keys(att.exceptions).forEach(id => c.cur[id] = { s: att.exceptions[id].s, n: att.exceptions[id].n || '' });
@@ -679,10 +699,10 @@ async function loadRoster(wrap) {
 }
 function drawRoster() {
   const c = S.ctx, ro = c.roster, el = $('#roster');
-  if (!ro.length) { el.innerHTML = '<div class="empty">ยังไม่มีรายชื่อนักเรียนในห้องนี้</div>'; return; }
+  if (!ro.length) { el.innerHTML = `<div class="empty">${c.type === 'club' ? 'ชุมนุมนี้ยังไม่มีสมาชิก' : 'ยังไม่มีรายชื่อนักเรียนในห้องนี้'}</div>`; return; }
   el.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-    <div><h3>${esc(c.class)} · ${TYPE[c.type]}${c.type === 'period' ? ' คาบ ' + c.period : ''}</h3>
-    <small style="color:var(--mut)">${c.saved ? 'บันทึกแล้วเมื่อ ' + esc(c.saved.ts) + ' โดย ' + esc(c.saved.by) : 'ยังไม่เคยบันทึก'}</small></div>
+    <div><h3>${c.type === 'club' ? '🎪 ชุมนุม ' + esc(c.clubName || '') + ' · คาบ ' + (c.period || 8) + ' <small style="color:var(--mut);font-weight:400">(' + ro.length + ' คน)</small>' : esc(c.class) + ' · ' + TYPE[c.type] + (c.type === 'period' ? ' คาบ ' + c.period : '')}</h3>
+    <small style="color:var(--mut)">${c.saved ? 'บันทึกแล้ว' + (c.saved.ts ? 'เมื่อ ' + esc(c.saved.ts) : '') + (c.saved.by ? ' โดย ' + esc(c.saved.by) : '') : 'ยังไม่เคยบันทึก'}</small></div>
     <button class="btn sec sm" id="allp">ทุกคนมาเรียน</button></div>
     <div id="rows">${ro.map(s => rowHtml(s)).join('')}</div>
     <div class="sticky"><div class="cnt" id="cnt"></div><button class="btn green" id="save">บันทึกการเช็คชื่อ</button></div>`;
@@ -700,7 +720,7 @@ function drawRoster() {
 }
 function rowHtml(s) {
   const e = S.ctx.cur[s.id], cur = e ? e.s : 'P';
-  return `<div class="srow" data-id="${esc(s.id)}"><span class="no">${s.no}</span><span class="nm">${esc(s.prefix + s.name)}</span>
+  return `<div class="srow" data-id="${esc(s.id)}"><span class="no">${s.no}</span><span class="nm">${esc(s.prefix + s.name)}${s.cls ? `<small class="ncl">${esc(s.cls)}</small>` : ''}</span>
     <div class="sb">${Object.keys(ST).map(k => `<button data-s="${k}" class="${k} ${cur === k ? 'on' : ''}">${ST[k]}</button>`).join('')}</div>
     ${e ? `<input class="note" maxlength="80" placeholder="หมายเหตุ (ไม่บังคับ)" value="${esc(e.n)}">` : ''}</div>`;
 }
@@ -713,7 +733,7 @@ function counts() {
 }
 async function save() {
   const c = S.ctx;
-  const r = await run(() => call('saveAtt', { date: c.date, type: c.type, period: c.period, class: c.class, exceptions: c.cur }));
+  const r = await run(() => c.type === 'club' ? call('clubAttSave', { id: c.class, date: c.date, exceptions: c.cur }) : call('saveAtt', { date: c.date, type: c.type, period: c.period, class: c.class, exceptions: c.cur }));
   if (r) { toast.fire({ icon: 'success', title: 'บันทึกแล้ว' }); loadRoster(); drawMyDay(); }
 }
 
@@ -1517,8 +1537,10 @@ async function clubAttend(id, date) {
   let r = await run(() => call('clubAttGet', { id: id, date: date })); if (!r) return;
   const ST = { P: 'มา', A: 'ขาด', L: 'ป่วย', K: 'กิจ', S: 'สาย', T: 'หนี', E: 'กิจกรรม' }, ex = Object.assign({}, r.exceptions || {});
   const draw = () => {
-    $('#cabody').innerHTML = r.list.length ? `<div style="max-height:46vh;overflow:auto"><table><tbody>${r.list.map(s => { const cur = (ex[s.id] || {}).s || 'P'; return `<tr><td>${esc(s.name)}<br><small style="color:var(--mut)">${esc(s.class)}</small></td><td style="white-space:nowrap">${Object.keys(ST).map(k => `<button class="btn sm ${cur === k ? '' : 'sec'}" data-s="${k}" data-i="${esc(s.id)}" style="padding:4px 8px">${ST[k]}</button>`).join(' ')}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">ยังไม่มีสมาชิก</div>';
+    const sc = $('#cabody .cal') ? $('#cabody .cal').scrollTop : 0;
+    $('#cabody').innerHTML = r.list.length ? `<div class="cal-sum">สมาชิก ${r.list.length} คน · มา <b>${r.list.length - Object.keys(ex).length}</b> · ไม่มา <b>${Object.keys(ex).length}</b></div><div class="cal">${r.list.map((s, i) => { const cur = (ex[s.id] || {}).s || 'P'; return `<div class="cal-row ${cur === 'P' ? '' : 'off'}"><div class="cal-nm"><span>${i + 1}</span><div><b>${esc(s.name)}</b><small>${esc(s.class)}</small></div></div><div class="cal-bt">${Object.keys(ST).map(k => `<button type="button" class="cal-${k} ${cur === k ? 'on' : ''}" data-s="${k}" data-i="${esc(s.id)}">${ST[k]}</button>`).join('')}</div></div>`; }).join('')}</div>` : '<div class="empty">ยังไม่มีสมาชิก</div>';
     document.querySelectorAll('#cabody [data-s]').forEach(b => b.onclick = () => { if (b.dataset.s === 'P') delete ex[b.dataset.i]; else ex[b.dataset.i] = { s: b.dataset.s }; draw(); });
+    if ($('#cabody .cal')) $('#cabody .cal').scrollTop = sc;
   };
   const res = await Swal.fire({ width: 560, title: esc(r.club.name), showCancelButton: true, confirmButtonText: 'บันทึก', cancelButtonText: 'ปิด', confirmButtonColor: '#1e3a5f',
     html: `<div style="text-align:left"><label class="f">วันที่ (ชุมนุมวันอังคาร)<input type="date" id="cad" value="${date}" max="${S.boot.today}"></label><small style="color:var(--mut)">ทุกคนเริ่มที่ "มา" แตะเฉพาะคนที่ไม่มา${r.checked ? ' · เช็คชื่อวันนี้แล้ว (แก้ไขได้)' : ''}</small><div id="cabody"></div></div>`,
@@ -1766,7 +1788,7 @@ const MK = (function () {
   const staff = [['t01', 'ครูตัวอย่าง', 'ม.5/1'], ['t02', 'ครูสมศรี ใจงาม', 'ม.1/1'], ['t03', 'ครูวิชัย พูนผล', 'ม.2/1'], ['t04', 'ครูมาลี ศรีทอง', 'ม.3/1'], ['t05', 'ครูประเสริฐ ดีพร้อม', 'ม.4/1'], ['t06', 'ครูอรุณ สุขใจ', 'ม.6/1']].map(a => ({ u: a[0], n: a[1], homeroom: a[2] }));
   const subjects = ['เคมี', 'ฟิสิกส์', 'คณิตศาสตร์', 'ภาษาไทย', 'อังกฤษ', 'สังคม'];
   const tt = [];
-  for (let d = 1; d <= 5; d++) for (let p = 1; p <= 8; p++) staff.forEach((t, k) => { if ((d + p + k) % 4 === 0) return; tt.push({ teacher: t.u, day: d, period: p, class: classes[(d * 3 + p + k) % classes.length], subject: subjects[k] }); });
+  for (let d = 1; d <= 5; d++) for (let p = 1; p <= 8; p++) staff.forEach((t, k) => { if ((d + p + k) % 4 === 0) return; tt.push({ teacher: t.u, day: d, period: p, class: classes[(d * 3 + p + k) % classes.length], subject: subjects[k], code: ['ว', 'ค', 'ท', 'ส', 'อ', 'พ'][k % 6] + (30100 + ((d * 3 + p + k) % classes.length) * 10 + k + 1) }); });
   for (let k = 0; k < 28; k++) {
     const d = addDays(today, -k), wd = new Date(d + 'T12:00:00').getDay(); if (wd === 0 || wd === 6 || k === 0) continue;
     tt.forEach(r => { if (r.day === wd && rnd() < .85) att[[d, 'period', r.period, r.class].join('|')] = { date: d, type: 'period', period: r.period, class: r.class, ex: {}, by: r.teacher, ts: d + ' 09:00' }; });
@@ -1813,7 +1835,7 @@ function MOCK(a, p) {
     case 'studentLeave': return ok({ id: p.id, name: 'ด.ญ.ตัวอย่าง', class: 'ม.2/1', clubRemoved: 2 });
     case 'notifList': { const L = [{ id: 'n1', ts: '2026-11-23T08:30:00', kind: 'absent', title: 'ขาดเรียน', body: 'วันที่ 23/11/2569 ระบบบันทึกว่า ขาด', read: false }, { id: 'n2', ts: '2026-11-20T10:00:00', kind: 'deduct', title: 'ถูกตัดคะแนนความประพฤติ 5 คะแนน', body: 'เรื่อง: มาสาย', read: true }]; return ok({ unread: MK.unread == null ? 1 : MK.unread, list: L }); }
     case 'notifRead': MK.unread = 0; return ok({ ok: true });
-    case 'clubAttGet': return ok({ club: { id: p.id, name: 'ชุมนุมตัวอย่าง', teachers: 'ครู' }, list: MK.students.slice(0, 6).map(s => ({ id: s.id, name: s.prefix + s.name, class: s.class })), exceptions: null, checked: false, set: { day: 2, period: 8 } });
+    case 'clubAttGet': return ok({ by: '', ts: '', club: { id: p.id, name: 'ชุมนุมตัวอย่าง', teachers: 'ครู' }, list: MK.students.slice(0, 6).map(s => ({ id: s.id, name: s.prefix + s.name, class: s.class })), exceptions: null, checked: false, set: { day: 2, period: 8 } });
     case 'clubAttSave': return ok({ saved: true, exceptions: Object.keys(p.exceptions || {}).length });
     case 'clubAttSummary': return ok({ club: { id: p.id, name: 'ชุมนุมตัวอย่าง' }, sessions: 3, list: MK.students.slice(0, 4).map((s, i) => ({ id: s.id, name: s.prefix + s.name, class: s.class, absent: i, late: 0, leave: 0, came: 3 - i })) });
     case 'yearClose': return ok({ promoted: 370, graduated: 38, cleared: [], backup: 'KW-care demo' });
@@ -1871,7 +1893,7 @@ function MOCK(a, p) {
     case 'myDay': {
       const date = p.date || MK.today, wd = new Date(date + 'T12:00:00').getDay(), me = MK.me.username, slots = [];
       const sbs = MK.subs.filter(s => s.date === date), done = {}; Object.values(MK.att).forEach(x => { if (x.date === date && x.type === 'period') done[x.period + '|' + x.class] = 1; });
-      MK.tt.filter(r => r.teacher === me && r.day === wd && !(wd === 2 && r.period === 8)).forEach(r => { const sb = sbs.find(s => s.period === r.period && s.class === r.class); if (sb && sb.absent === me) return; slots.push({ period: r.period, class: r.class, subject: r.subject, sub: false, checked: !!done[r.period + '|' + r.class] }); });
+      MK.tt.filter(r => r.teacher === me && r.day === wd && !(wd === 2 && r.period === 8)).forEach(r => { const sb = sbs.find(s => s.period === r.period && s.class === r.class); if (sb && sb.absent === me) return; slots.push({ period: r.period, class: r.class, subject: r.subject, code: r.code, sub: false, checked: !!done[r.period + '|' + r.class] }); });
       sbs.filter(s => s.sub === me).forEach(s => { const a = MK.staff.find(t => t.u === s.absent); slots.push({ period: s.period, class: s.class, subject: s.subject, sub: true, absentName: a ? a.n : s.absent, checked: !!done[s.period + '|' + s.class] }); });
       slots.sort((a, b) => a.period - b.period);
       const hr = MK.me.homeroom ? { class: MK.me.homeroom, flag: !!MK.att[[date, 'flag', 0, MK.me.homeroom].join('|')], eve: !!MK.att[[date, 'eve', 0, MK.me.homeroom].join('|')] } : null;
@@ -2038,6 +2060,7 @@ function ttWeek(w) {
 
 /** ตารางสอนแบบ วัน (แถว) × คาบ (คอลัมน์) เหมือนตารางสอนของโรงเรียน · sel = ช่องที่กำลังเช็คชื่อ (หน้าเช็คชื่อ) */
 const SHORT = s => String(s || '').replace(/^[ก-ฮA-Z]\d{5}\s*/, '').trim() || String(s || '');
+const ttCode = x => String(x.code || (String(x.subject || '').match(/^\s*([ก-ฮA-Z]\d{5})/) || [])[1] || '').trim();
 function ttGrid(w, sel) {
   const today = w.today, hr = w.days.some(d => d.homeroom);
   const maxP = Math.max(w.periods || 8, ...w.days.map(d => d.slots.concat(d.clubs || []).reduce((a, x) => Math.max(a, x.period), 0)));
@@ -2045,14 +2068,14 @@ function ttGrid(w, sel) {
   const cell = (d, type, p, x) => {
     const away = !!(x && x.away), checked = type === 'period' ? x.checked : d.homeroom[type], st = ttState(d.date, today, checked, away);
     const cls = type === 'period' ? x.class : d.homeroom.class, click = st !== 'soon' && st !== 'away';
-    const tip = type === 'period' ? `คาบ ${p} ${x.class} ${x.subject || ''}${x.sub ? ' (สอนแทน ' + (x.absentName || '') + ')' : ''}${away ? ' (ลา' + (x.subName ? ' · ' + x.subName + ' สอนแทน' : '') + ')' : ''}` : (type === 'flag' ? 'เช็คชื่อเช้า ' : 'เช็คชื่อก่อนกลับ ') + cls;
+    const tip = type === 'period' ? `คาบ ${p} ${x.class} ${ttCode(x)} ${SHORT(x.subject)}${x.sub ? ' (สอนแทน ' + (x.absentName || '') + ')' : ''}${away ? ' (ลา' + (x.subName ? ' · ' + x.subName + ' สอนแทน' : '') + ')' : ''}` : (type === 'flag' ? 'เช็คชื่อเช้า ' : 'เช็คชื่อก่อนกลับ ') + cls;
     const body = type === 'period'
-      ? `<b>${/^ม\./.test(x.class) ? '<span class="mpre">ม.</span>' + esc(x.class.slice(2)) : esc(x.class)}</b><small>${away ? 'ลา' : esc(SHORT(x.subject))}</small>${x.sub ? '<em>แทน</em>' : ''}`
+      ? `<b>${/^ม\./.test(x.class) ? '<span class="mpre">ม.</span>' + esc(x.class.slice(2)) : esc(x.class)}</b>${ttCode(x) ? `<small class="cd">${esc(ttCode(x))}</small>` : ''}<small>${away ? 'ลา' : esc(SHORT(x.subject))}</small>${x.sub ? '<em>แทน</em>' : ''}`
       : `<b>${checked ? '✓' : type === 'flag' ? '☀' : '☾'}</b>`;
     return `<button class="tg ${st} ${type === 'period' ? '' : 'hr'} ${isSel(d.date, type, p, cls) ? 'sel' : ''}" title="${esc(tip)}" ${click ? `data-wk="${type}|${d.date}|${p}|${esc(cls)}"` : 'disabled'}>${body}</button>`;
   };
   const club = (d, c) => { const st = ttState(d.date, today, c.checked, false);
-    return `<button class="tg club ${st}" title="${esc('ชุมนุม ' + c.name + ' คาบ ' + c.period)}" ${st !== 'soon' ? `data-clubatt="${esc(c.id)}" data-cdate="${d.date}"` : 'disabled'}><b>ชุมนุม</b><small>${esc(c.name)}</small><em>🎪</em></button>`; };
+    return `<button class="tg club ${st} ${isSel(d.date, 'club', c.period, c.id) ? 'sel' : ''}" title="${esc('ชุมนุม ' + c.name + ' คาบ ' + c.period)}" ${st !== 'soon' ? `data-wk="club|${d.date}|${c.period}|${esc(c.id)}"` : 'disabled'}><b>ชุมนุม</b><small>${esc(c.name)}</small><em>🎪</em></button>`; };
   let h = `<div class="tgw"><table class="tgt" style="--np:${maxP}"><colgroup><col class="tgday">${hr ? '<col class="tghr">' : ''}${Array.from({ length: maxP }, () => '<col>').join('')}${hr ? '<col class="tghr">' : ''}</colgroup>
     <thead><tr><th></th>${hr ? '<th class="hrh">เช้า</th>' : ''}${Array.from({ length: maxP }, (_, i) => `<th>${i + 1}</th>`).join('')}${hr ? '<th class="hrh">เย็น</th>' : ''}</tr></thead><tbody>`;
   w.days.forEach((d, i) => {
@@ -2073,7 +2096,7 @@ const TT_LEGEND = '<p class="ttlegend"><span class="lg done">เช็คแล�
 function ttCount(w) {
   let left = 0, late = 0; const today = w.today;
   w.days.forEach(d => {
-    d.slots.forEach(x => { const s = ttState(d.date, today, x.checked, x.away); if (s === 'now') left++; if (s === 'late') late++; });
+    d.slots.concat(d.clubs || []).forEach(x => { const s = ttState(d.date, today, x.checked, x.away); if (s === 'now') left++; if (s === 'late') late++; });
     if (d.homeroom) ['flag', 'eve'].forEach(t => { const s = ttState(d.date, today, d.homeroom[t], false); if (s === 'now' && t === 'flag') left++; if (s === 'late' && t === 'flag') late++; });
   });
   return { left, late };
@@ -2082,8 +2105,9 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-wk],[data-ttday]'); if (!t) return;
   if (t.dataset.ttday) { const i = t.dataset.ttday; document.querySelectorAll('[data-ttday]').forEach(b => b.classList.toggle('on', b.dataset.ttday === i)); document.querySelectorAll('[data-ttpane]').forEach(p => p.classList.toggle('on', p.dataset.ttpane === i)); return; }
   const [type, date, period, cls] = t.dataset.wk.split('|');
+  if (type === 'club' && S.me.role === 'admin') { clubAttend(cls, date); return; }
   if (S.page === 'check' && $('#roster')) {
-    const c = S.ctx; c.type = type; c.class = cls; c.date = date; if (type === 'period') c.period = +period;
+    const c = S.ctx; c.type = type; c.class = cls; c.date = date; if (type === 'period' || type === 'club') c.period = +period;
     run(async () => { drawBar(); await drawMyDay(false); await loadRoster(true); window.scrollTo({ top: $('#roster').offsetTop - 70, behavior: 'smooth' }); }, 'bar');
     return;
   }

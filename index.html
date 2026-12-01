@@ -321,6 +321,37 @@ tr.click:hover{background:#f5f3ff}
 .rpsig{display:flex;justify-content:space-around;gap:20px;margin-top:36px;text-align:center;line-height:2.2}
 @media(max-width:700px){.hvl{grid-template-columns:1fr}.hfg{grid-template-columns:1fr}.hvmap{height:300px}.hvsave .btn{flex:1}}
 @media print{.noprint,.hvsave,.side,.topbar,.demo{display:none!important}.main{padding:0!important}.rp{box-shadow:none;border:0}.rps th,.rps td{font-size:12px}}
+
+/* ---- ตารางสอน วัน x คาบ ---- */
+.tgw{margin-top:6px}
+.tgt{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.tgt col.tgday{width:46px}.tgt col.tghr{width:30px}
+.tgt thead th{font-size:13px;font-weight:600;color:#475569;padding:2px 0 4px;text-align:center;background:none;border:0;border-radius:0}
+.tgt thead th.hrh{font-size:11px;color:var(--mut);font-weight:500}
+.tgt tbody th{text-align:center;padding:4px 2px;border:0;border-radius:10px;background:#f8fafc;border-left:4px solid var(--c);position:relative}
+.tgt tbody th span{display:block;font-size:14px;font-weight:700;color:var(--navy);line-height:1.1}
+.tgt tbody th small{display:block;font-size:10px;color:var(--mut);font-weight:400}
+.tgt tbody th i{position:absolute;left:50%;top:-7px;transform:translateX(-50%);font-style:normal;font-size:9px;background:#ec4899;color:#fff;border-radius:999px;padding:0 5px;white-space:nowrap;line-height:14px}
+.tgt tbody tr.today th{background:linear-gradient(135deg,#6366f1,#8b5cf6)}.tgt tbody tr.today th span,.tgt tbody tr.today th small{color:#fff}
+.tgt td{padding:0;border:0;background:none;height:54px;vertical-align:middle}
+.tgt tbody tr.today td{background:rgba(99,102,241,.06)}.tgt tbody tr.today td:last-child{border-radius:0 10px 10px 0}
+.tg{position:relative;width:100%;height:100%;min-height:50px;border:0;border-radius:9px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;overflow:hidden;transition:transform .12s,box-shadow .12s;font-family:inherit}
+.tg b{font-size:13px;font-weight:700;line-height:1.15;white-space:nowrap;letter-spacing:-.2px}
+.tg small{font-size:10px;line-height:1.1;opacity:.92;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg em{position:absolute;top:0;right:0;font-style:normal;font-size:8.5px;font-weight:700;background:rgba(255,255,255,.92);color:#6d28d9;border-radius:0 9px 0 7px;padding:0 4px;line-height:13px}
+.tg.hr b{font-size:14px}
+.tg:not([disabled]){cursor:pointer}.tg:not([disabled]):hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,23,42,.18)}
+.tg.done{background:linear-gradient(160deg,#22a565,#15803d)}
+.tg.now{background:linear-gradient(160deg,#f59e0b,#ea7a0c);box-shadow:0 0 0 2px rgba(245,158,11,.35)}
+.tg.late{background:linear-gradient(160deg,#ef4444,#c81e1e)}
+.tg.soon{background:#94a3b8;cursor:default}
+.tg.away{background:repeating-linear-gradient(135deg,#e2e8f0 0 6px,#cbd5e1 6px 12px);color:#475569;cursor:default}
+.tg.sel{outline:3px solid #4338ca;outline-offset:1px;box-shadow:0 0 0 6px rgba(99,102,241,.25)}
+.lg.soon::before{background:#94a3b8}.lg.subx::before{background:#fff;border:1px solid #c4b5fd}
+.tghint{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+@media(min-width:901px){.tgt{border-spacing:5px}.tgt col.tgday{width:74px}.tgt col.tghr{width:46px}.tgt td{height:64px}.tg{min-height:60px;border-radius:12px}.tg b{font-size:16px}.tg small{font-size:12px}.tg em{font-size:10px;line-height:15px}.tgt tbody th span{font-size:16px}.tgt tbody th small{font-size:12px}.tgt thead th{font-size:14px}}
+@media(max-width:700px){.tgt{border-spacing:2px}.tgt col.tgday{width:40px}.tgt col.tghr{width:24px}.tg .mpre{display:none}.tg{padding:2px 1px;border-radius:7px;min-height:48px}.tg b{font-size:13.5px;letter-spacing:-.3px}.tg small{font-size:9px;letter-spacing:-.2px}.tg em{font-size:7.5px;padding:0 2px;line-height:11px;border-radius:0 7px 0 5px}.tgt tbody th span{font-size:13px}.tgt tbody th small{font-size:9px}.tgt thead th{font-size:12px}.tgt thead th.hrh{font-size:9.5px}.tg.hr b{font-size:12px}}
+@media(max-width:360px){.tg b{font-size:12px}.tg small{font-size:8px}}
 </style>
 </head>
 <body>
@@ -608,7 +639,9 @@ async function drawMyDay(reload) {
   try { if (reload !== false || !c.day || c.dayDate !== c.date) { c.day = await call('myDay', { date: c.date }); c.dayDate = c.date; } } catch (e) { el.innerHTML = ''; return; }
   const L = daySlots(c.day), cb = c.day.clubs || [];
   if (!L.length && !cb.length) { el.innerHTML = adm ? '' : '<div class="card" style="margin-bottom:14px"><h3>คาบของฉัน · ' + thDate(c.date) + '</h3><div class="empty">' + esc(noSlotMsg(c.day)) + '</div></div>'; return; }
-  el.innerHTML = `<div class="card" style="margin-bottom:14px"><h3>คาบของฉัน · ${thDate(c.date)}</h3><div class="slotbox" style="margin-top:10px">
+  let wk = null; try { wk = await call('myWeek', { date: c.date }); } catch (e) {}
+  el.innerHTML = wk ? `<div class="card" style="margin-bottom:14px"><div class="tthead"><h3>📅 ตารางสอนของฉัน</h3><small style="color:var(--mut)">กำลังเช็ค: <b>${esc(c.type === 'period' ? 'คาบ ' + c.period : c.type === 'flag' ? 'เช้า' : 'ก่อนกลับ')} ${esc(c.class || '')}</b> · ${thDate(c.date)}</small></div>${TT_LEGEND}${ttGrid(wk, { date: c.date, type: c.type, period: c.period, class: c.class })}
+    ${cb.length ? `<div class="slotbox" style="margin-top:10px">${cb.map(x => `<button class="chip ${x.checked ? 'done' : 'wait'}" data-clubatt="${esc(x.id)}"><b>ชุมนุม คาบ ${x.period}${x.checked ? ' ✓' : ''}</b><small>${esc(x.name)}</small></button>`).join('')}</div>` : ''}</div>` : `<div class="card" style="margin-bottom:14px"><h3>คาบของฉัน · ${thDate(c.date)}</h3><div class="slotbox" style="margin-top:10px">
     ${L.map(x => `<button class="chip ${x.done ? 'done' : 'wait'} ${slotSel(c, x) ? 'sel' : ''}" data-slot="${x.type}" data-p="${x.period}" data-class="${esc(x.class)}"><b>${x.label}${x.done ? ' ✓' : ''}</b><small>${esc(x.sub)}</small></button>`).join('')}
     ${cb.map(x => `<button class="chip ${x.checked ? 'done' : 'wait'}" data-clubatt="${esc(x.id)}"><b>ชุมนุม คาบ ${x.period}${x.checked ? ' ✓' : ''}</b><small>${esc(x.name)}</small></button>`).join('')}</div></div>`;
 }
@@ -1026,9 +1059,11 @@ async function pSetup() {
   $('#main').innerHTML = `<div class="head"><div><h2>ตั้งค่า</h2><p>ตารางสอนสำหรับตรวจการเช็คชื่อและจัดสอนแทน · รหัสเข้าระบบของนักเรียนและผู้ปกครอง</p></div></div>
   <div class="card" style="margin-bottom:14px"><h3>ตารางสอน</h3>
   <p style="margin:4px 0">ตอนนี้มี ${info.tt} คาบ จากครู ${info.ttTeachers} คน</p>
+  ${info.ttSource === 'sts' ? `<div class="demo" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46">✅ ใช้ตารางสอน<b>ชุดเดียวกับระบบจัดครูสอนแทน</b> แก้ตารางสอนที่เดียว (เมนู <b>สอนแทน</b> &gt; ข้อมูลพื้นฐาน &gt; ตารางสอน) แล้ว KW-care เปลี่ยนตามทันที${info.ttSkipped && (info.ttSkipped.room || info.ttSkipped.user) ? `<br><small>ไม่นำมาเช็คชื่อรายคาบ: คาบห้องรวม (เช่น ม.1-3) ${info.ttSkipped.room} คาบ${info.ttSkipped.user ? ` · คาบของครูที่ยังไม่ได้ใส่ "ชื่อผู้ใช้ของโรงเรียน" ${info.ttSkipped.user} คาบ` : ''}</small>` : ''} <button class="btn sm" data-nav="subs">เปิดระบบสอนแทน</button></div>` : ''}
+  <div style="${info.ttSource === 'sts' ? 'display:none' : ''}">
   <small style="color:var(--mut)">แต่ละบรรทัด: ครู (ชื่อผู้ใช้หรือชื่อ-สกุล), วัน (จ อ พ พฤ ศ หรือ 1-5), คาบ, ห้อง, วิชา · ใส่เฉพาะคาบที่ต้องเช็คชื่อรายคาบ · ครูต้องมีชื่อในหน้า "ผู้ใช้" ก่อน · การนำเข้าจะ<b>แทนที่ตารางเดิมทั้งหมด</b></small>
   <textarea id="ttx" rows="6" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px" placeholder="t01&#9;จ&#9;1&#9;ม.5/1&#9;เคมี"></textarea>
-  <div style="text-align:right;margin-top:8px"><button class="btn" id="ttgo">นำเข้าตารางสอน</button></div></div>
+  <div style="text-align:right;margin-top:8px"><button class="btn" id="ttgo">นำเข้าตารางสอน</button></div></div></div>
   <div class="card" style="margin-bottom:14px"><h3>ผลการเรียน (จาก SGS)</h3>
   <small style="color:var(--mut)">ส่งออกผลการเรียนจาก SGS เป็น Excel แล้วจัดคอลัมน์ให้ตรงนี้ วางที่นี่ได้เลย: รหัสนักเรียน, ภาคเรียน (เช่น 2/2569), รหัสวิชา, ชื่อวิชา, หน่วยกิต, คะแนน, เกรด และถ้ามีใส่ต่อได้อีก 3 ช่อง (ไม่บังคับ): คุณลักษณะ, คิดวิเคราะห์, ครูผู้สอน · นักเรียนแต่ละคนจะเห็นผลของตัวเองพร้อมอันดับในห้องและในระดับชั้น (ระบบคิดอันดับจากเกรดเฉลี่ยของทุกคนที่นำเข้า จึงควรนำเข้าให้ครบทั้งระดับ) · นำเข้าซ้ำได้ ถ้ารหัสนักเรียน+ภาคเรียน+รหัสวิชาตรงกันจะอัปเดตทับ · ร มส มผ ผ ไม่นำมาคิดเกรดเฉลี่ย</small>
   <textarea id="grx" rows="5" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px" placeholder="10001&#9;2/2569&#9;ว31101&#9;เคมี 1&#9;1.5&#9;85&#9;4&#9;3&#9;3&#9;ครูสมศรี"></textarea>
@@ -1997,6 +2032,35 @@ function ttWeek(w) {
       return `<div class="ttday ${i === sel ? 'on' : ''}" data-ttpane="${i}">${L.length ? L.map(r => `<div class="ttrow"><span>${r[0]}</span>${r[1]}</div>`).join('') : '<div class="empty">ไม่มีคาบสอนวันนี้</div>'}</div>`; }).join('')}</div>`;
   return tbl + mob;
 }
+
+/** ตารางสอนแบบ วัน (แถว) × คาบ (คอลัมน์) เหมือนตารางสอนของโรงเรียน · sel = ช่องที่กำลังเช็คชื่อ (หน้าเช็คชื่อ) */
+const SHORT = s => String(s || '').replace(/^[ก-ฮA-Z]\d{5}\s*/, '').trim() || String(s || '');
+function ttGrid(w, sel) {
+  const today = w.today, hr = w.days.some(d => d.homeroom);
+  const maxP = Math.max(w.periods || 8, ...w.days.map(d => d.slots.reduce((a, x) => Math.max(a, x.period), 0)));
+  const isSel = (date, type, p, cls) => sel && sel.date === date && sel.type === type && sel.class === cls && (type !== 'period' || +sel.period === +p);
+  const cell = (d, type, p, x) => {
+    const away = !!(x && x.away), checked = type === 'period' ? x.checked : d.homeroom[type], st = ttState(d.date, today, checked, away);
+    const cls = type === 'period' ? x.class : d.homeroom.class, click = st !== 'soon' && st !== 'away';
+    const tip = type === 'period' ? `คาบ ${p} ${x.class} ${x.subject || ''}${x.sub ? ' (สอนแทน ' + (x.absentName || '') + ')' : ''}${away ? ' (ลา' + (x.subName ? ' · ' + x.subName + ' สอนแทน' : '') + ')' : ''}` : (type === 'flag' ? 'เช็คชื่อเช้า ' : 'เช็คชื่อก่อนกลับ ') + cls;
+    const body = type === 'period'
+      ? `<b>${/^ม\./.test(x.class) ? '<span class="mpre">ม.</span>' + esc(x.class.slice(2)) : esc(x.class)}</b><small>${away ? 'ลา' : esc(SHORT(x.subject))}</small>${x.sub ? '<em>แทน</em>' : ''}`
+      : `<b>${checked ? '✓' : type === 'flag' ? '☀' : '☾'}</b>`;
+    return `<button class="tg ${st} ${type === 'period' ? '' : 'hr'} ${isSel(d.date, type, p, cls) ? 'sel' : ''}" title="${esc(tip)}" ${click ? `data-wk="${type}|${d.date}|${p}|${esc(cls)}"` : 'disabled'}>${body}</button>`;
+  };
+  let h = `<div class="tgw"><table class="tgt"><colgroup><col class="tgday">${hr ? '<col class="tghr">' : ''}${Array.from({ length: maxP }, () => '<col>').join('')}${hr ? '<col class="tghr">' : ''}</colgroup>
+    <thead><tr><th></th>${hr ? '<th class="hrh">เช้า</th>' : ''}${Array.from({ length: maxP }, (_, i) => `<th>${i + 1}</th>`).join('')}${hr ? '<th class="hrh">เย็น</th>' : ''}</tr></thead><tbody>`;
+  w.days.forEach((d, i) => {
+    const td = d.date === today;
+    h += `<tr class="${td ? 'today' : ''}"><th style="--c:${WD_C[i]}"><span>${WD_S[i]}</span><small>${dm(d.date)}</small>${td ? '<i>วันนี้</i>' : ''}</th>`;
+    if (hr) h += `<td>${d.homeroom ? cell(d, 'flag', 0) : ''}</td>`;
+    for (let p = 1; p <= maxP; p++) { const x = d.slots.find(y => y.period === p); h += `<td>${x ? cell(d, 'period', p, x) : ''}</td>`; }
+    if (hr) h += `<td>${d.homeroom ? cell(d, 'eve', 0) : ''}</td>`;
+    h += '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+const TT_LEGEND = '<p class="ttlegend"><span class="lg done">เช็คแล้ว</span><span class="lg now">รอเช็ควันนี้</span><span class="lg late">ยังไม่เช็ค</span><span class="lg soon">ยังไม่ถึง</span><span class="lg away">ลา</span><span class="lg subx">แทน = สอนแทน</span></p>';
 function ttCount(w) {
   let left = 0, late = 0; const today = w.today;
   w.days.forEach(d => {
@@ -2009,6 +2073,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-wk],[data-ttday]'); if (!t) return;
   if (t.dataset.ttday) { const i = t.dataset.ttday; document.querySelectorAll('[data-ttday]').forEach(b => b.classList.toggle('on', b.dataset.ttday === i)); document.querySelectorAll('[data-ttpane]').forEach(p => p.classList.toggle('on', p.dataset.ttpane === i)); return; }
   const [type, date, period, cls] = t.dataset.wk.split('|');
+  if (S.page === 'check' && $('#roster')) {
+    const c = S.ctx; c.type = type; c.class = cls; c.date = date; if (type === 'period') c.period = +period;
+    run(async () => { drawBar(); await drawMyDay(false); await loadRoster(true); window.scrollTo({ top: $('#roster').offsetTop - 70, behavior: 'smooth' }); }, 'bar');
+    return;
+  }
   go('check', { class: cls, type: type, period: +period || 1, date: date });
 });
 async function pTeacherDash() {
@@ -2022,8 +2091,8 @@ async function pTeacherDash() {
   ${d.pending ? `<div class="demo" style="background:#eaf3ff;border-color:#b9d4f7;color:#17406f">มีคำขอคะแนนพฤติกรรมรอตรวจ ${d.pending} รายการ <button class="btn sm" data-nav="claims">ไปตรวจ</button></div>` : ''}
   <div class="card"><div class="tthead"><h3>📅 ตารางสอนของฉัน</h3>
     <div class="ttnav"><button class="btn sec sm" data-wkgo="-7">‹ สัปดาห์ก่อน</button>${thisWeek ? '' : '<button class="btn sec sm" data-wkgo="0">สัปดาห์นี้</button>'}<button class="btn sec sm" data-wkgo="7">สัปดาห์ถัดไป ›</button></div></div>
-    <p class="ttlegend"><span class="lg done">เช็คแล้ว</span><span class="lg now">รอเช็ควันนี้</span><span class="lg late">ยังไม่เช็ค</span><span class="lg away">ลา/มีครูสอนแทน</span> · แตะคาบเพื่อเช็คชื่อ</p>
-    ${w.ttMine || h || w.days.some(x => x.slots.length) ? ttWeek(w) : `<div class="empty">${esc(noSlotMsg(md))}</div>`}
+    ${TT_LEGEND}
+    ${w.ttMine || h || w.days.some(x => x.slots.length) ? ttGrid(w) + '<p class="tghint">แตะช่องคาบเพื่อเช็คชื่อ · ☀ เช็คชื่อเช้า ☾ เช็คชื่อก่อนกลับ (ครูที่ปรึกษา)</p>' : `<div class="empty">${esc(noSlotMsg(md))}</div>`}
     ${cb.length ? `<div class="slotbox" style="margin-top:12px">${cb.map(x => `<button class="chip ${x.checked ? 'done' : 'wait'}" data-clubatt="${esc(x.id)}"><b>ชุมนุม คาบ ${x.period}${x.checked ? ' ✓' : ''}</b><small>${esc(x.name)}</small></button>`).join('')}</div>` : ''}</div>
   ${h ? `<div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>ห้อง ${esc(h.class)} ที่ฉันดูแล</h3><p style="margin:4px 0">นักเรียน ${mine ? mine.total : '-'} คน · เช้านี้ ${mine && mine.flag ? 'ขาด/ลา/หนี ' + (mine.flag.A + mine.flag.L + mine.flag.T) + ' คน' : 'ยังไม่ได้เช็คชื่อ'}</p>

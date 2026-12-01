@@ -344,6 +344,24 @@ tr.click:hover{background:#f5f3ff}
 .mvl{display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow:auto}.mvl span{background:#f1f5f9;border-radius:8px;padding:3px 8px;font-size:13px}.mvl small{color:var(--mut)}.mvq{display:flex;flex-wrap:wrap;gap:6px}
 .smv{display:inline-flex;gap:8px;align-items:center;background:#eef2ff;border-radius:12px;padding:6px 10px;align-self:flex-end}
 .yrt{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px}.yrt table{width:100%}.yrt td,.yrt th{padding:5px 8px;font-size:14px}.yrt input{padding:5px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.navh{font-size:11.5px;letter-spacing:.3px;color:rgba(224,231,255,.6);padding:12px 12px 2px;font-weight:600}
+@media(max-width:900px){.navh{display:none}}
+.xhello{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.xhello .xsum{font-size:18px;font-weight:600;margin-top:6px;color:#fff}
+.xdate{display:flex;flex-direction:column;font-size:12px;color:rgba(255,255,255,.85)}.xdate input{border:0;border-radius:10px;padding:6px 10px;font:inherit;margin-top:2px;color:#1e293b;background:#fff}
+.xal h3{margin-bottom:8px}.xi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;padding:12px 14px;margin-top:8px;font:inherit;cursor:pointer;background:#f8fafc;border-left:5px solid #94a3b8;transition:transform .12s}
+.xi:hover{transform:translateX(2px)}.xi.red{background:#fef2f2;border-color:#ef4444}.xi.amb{background:#fffbeb;border-color:#f59e0b}.xi.sky{background:#eff6ff;border-color:#3b82f6}
+.xic{font-size:24px}.xt{flex:1;font-size:16.5px;color:#1e293b;line-height:1.4}.xt b{font-size:18px}.xt small{display:block;font-size:13px;color:var(--mut);margin-top:2px}.xgo{color:#4338ca;font-weight:600;white-space:nowrap}
+.xok{font-size:17px;padding:14px;background:#ecfdf5;border-radius:14px;color:#065f46}
+.xkc{display:flex;gap:14px;align-items:center;cursor:pointer}.xkc small{display:block;color:var(--mut);font-size:13.5px}.xkc b{font-size:20px;color:var(--navy)}.xkc span{display:block;font-size:13px;color:#475569;line-height:1.5}
+.xbig{font-size:38px;font-weight:800;min-width:64px;text-align:center;color:var(--navy)}.xbig.red{color:#dc2626}.xbig.amb{color:#d97706}.xbig.grn{color:#059669}
+.xkc .ring{width:74px;height:74px;flex:0 0 74px}
+.xch{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:6px}.xcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}.xcol i{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;display:block}.xcol b{font-size:12px;color:#334155}.xcol small{font-size:11px;color:var(--mut)}.xcol.on small{color:#4338ca;font-weight:700}.xnote{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.xbar{flex:1;height:12px;background:#eef2f7;border-radius:8px;overflow:hidden}.xbar i{display:block;height:100%;border-radius:8px}
+.xlv{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;gap:10px;margin:10px 0;font-size:15px}.xlv b{text-align:right}
+.xpr{display:grid;grid-template-columns:130px 1fr 46px 78px;align-items:center;gap:8px;margin:10px 0;font-size:14.5px;cursor:pointer}.xpr b{text-align:right}.xpr small{color:var(--mut);font-size:12px}
+.xcare{display:flex;gap:8px;margin-top:12px;cursor:pointer}.xcare span{flex:1;text-align:center;border-radius:12px;padding:8px;font-size:13px;background:#f1f5f9}.xcare span:nth-child(1){background:#fef2f2;color:#b91c1c}.xcare span:nth-child(2){background:#fffbeb;color:#b45309}.xcare span:nth-child(3){background:#ecfdf5;color:#047857}.xcare b{display:block;font-size:22px}
+.xlist{display:flex;flex-direction:column;gap:8px}.xlist div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#f8fafc;border-radius:12px}.xlist small{width:100%;color:var(--mut)}
+@media(max-width:700px){.xk.grid{grid-template-columns:1fr 1fr;gap:10px}.xkc{flex-direction:column;text-align:center;gap:6px;padding:12px 8px}.xkc span{font-size:12px}.xkc .ring{width:64px;height:64px;flex:0 0 64px}.xt{font-size:15px}.xt b{font-size:16px}.xpr{grid-template-columns:96px 1fr 40px}.xpr small{display:none}.xbig{font-size:30px;min-width:50px}.xhello .xsum{font-size:16px}}
 .rpsig{display:flex;justify-content:space-around;gap:20px;margin-top:36px;text-align:center;line-height:2.2}
 @media(max-width:700px){.hvl{grid-template-columns:1fr}.hfg{grid-template-columns:1fr}.hvmap{height:300px}.hvsave .btn{flex:1}}
 @media print{.noprint,.hvsave,.side,.topbar,.demo{display:none!important}.main{padding:0!important}.rp{box-shadow:none;border:0}.rps th,.rps td{font-size:12px}}
@@ -544,25 +562,30 @@ function navItems() {
   const r = S.me.role;
   if (r === 'student') return [['me', '🎓', 'ของฉัน'], ['claims', '⭐', 'พฤติกรรม'], ['eval', '📝', 'ประเมินครู'], ['notif', '🔔', 'แจ้งเตือน' + (S.boot && S.boot.unread ? ' (' + S.boot.unread + ')' : '')], ['clubs', '🎪', 'ชุมนุม'], ['asm', '💗', 'ประเมิน'], ['grades', '📘', 'ผลการเรียน']];
   if (r === 'parent') return [['me', '🎓', 'บุตรหลาน'], ['claims', '⭐', 'พฤติกรรม'], ['notif', '🔔', 'แจ้งเตือน' + (S.boot && S.boot.unread ? ' (' + S.boot.unread + ')' : '')], ['clubs', '🎪', 'ชุมนุม'], ['asm', '💗', 'ประเมิน'], ['grades', '📘', 'ผลการเรียน'], ['hvp', '🏡', 'ข้อมูลเยี่ยมบ้าน']];
-  const a = [['dash', '🏠', 'วันนี้']];
-  if (r !== 'exec') a.push(['check', '✅', 'เช็คชื่อ'], ['behavior', '⭐', 'ความดี']);
-  a.push(['exit', '🚪', 'ออกนอกโรงเรียน']);
-  if (r !== 'teacher' || B_hasRoom() || String(S.me.flags || '').indexOf('homevisit') >= 0) a.push(['hv', '🏡', 'เยี่ยมบ้าน']);
-  a.push(['report', '📊', 'รายงาน']);
-  if (r === 'admin' || r === 'academic' || r === 'exec') a.push(['teachers', '🧑‍🏫', 'ติดตามครู'],
-    ['weekly', '🗓️', 'รายงานรายสัปดาห์']);
-  if (isMgr()) a.push(['claims', '📥', 'คำขอคะแนน'], ['rules', '⚖️', 'เกณฑ์คะแนน']);
-  a.push(['evals', '📝', 'ประเมินครู'], ['clubs', '🎪', 'ชุมนุม']);
-  if (r !== 'teacher' || B_hasRoom()) a.push(['asm', '💗', 'สุขภาพใจ'], ['care', '🤝', 'ดูแลช่วยเหลือ']);
-  a.push(['subs', '🔁', 'สอนแทน'], ['students', '🎓', 'นักเรียน']);
-  if (r === 'admin' || r === 'academic') a.push(['setup', '⚙️', 'ตั้งค่า']);
-  if (r === 'admin') a.push(['users', '👥', 'ผู้ใช้']);
+  const room = r !== 'teacher' || B_hasRoom(), hv = room || String(S.me.flags || '').indexOf('homevisit') >= 0, a = [], H = t => a.push(['#', '', t]);
+  if (r === 'exec') {
+    a.push(['dash', '🏫', 'ภาพรวม']);
+    H('ติดตามงาน'); a.push(['report', '📊', 'รายงาน'], ['weekly', '🗓️', 'รายงานรายสัปดาห์'], ['teachers', '🧑‍🏫', 'ติดตามครู'], ['subs', '🔁', 'สอนแทน']);
+    H('ดูแลนักเรียน'); a.push(['care', '🤝', 'ดูแลช่วยเหลือ'], ['hv', '🏡', 'เยี่ยมบ้าน'], ['asm', '💗', 'สุขภาพใจ'], ['exit', '🚪', 'ออกนอกโรงเรียน'], ['students', '🎓', 'นักเรียน']);
+    H('อื่น ๆ'); if (isMgr()) a.push(['claims', '📥', 'คำขอคะแนน'], ['rules', '⚖️', 'เกณฑ์คะแนน']); a.push(['clubs', '🎪', 'ชุมนุม'], ['evals', '📝', 'ประเมินครู']);
+    return a;
+  }
+  a.push(['dash', r === 'teacher' ? '🏠' : '🏫', r === 'teacher' ? 'วันนี้' : 'ภาพรวม'], ['check', '✅', 'เช็คชื่อ'], ['behavior', '⭐', 'ความดี'], ['exit', '🚪', 'ออกนอกโรงเรียน']);
+  if (r === 'teacher') {
+    H('ดูแลนักเรียน'); if (hv) a.push(['hv', '🏡', 'เยี่ยมบ้าน']); if (room) a.push(['care', '🤝', 'ดูแลช่วยเหลือ'], ['asm', '💗', 'สุขภาพใจ']); a.push(['clubs', '🎪', 'ชุมนุม']);
+    H('ข้อมูล'); a.push(['subs', '🔁', 'สอนแทน'], ['report', '📊', 'รายงาน'], ['students', '🎓', 'นักเรียน']); if (isMgr()) a.push(['claims', '📥', 'คำขอคะแนน'], ['rules', '⚖️', 'เกณฑ์คะแนน']); a.push(['evals', '📝', 'ประเมินครู']);
+    return a;
+  }
+  H('ติดตามงาน'); a.push(['report', '📊', 'รายงาน'], ['weekly', '🗓️', 'รายงานรายสัปดาห์'], ['teachers', '🧑‍🏫', 'ติดตามครู'], ['subs', '🔁', 'สอนแทน']);
+  H('ดูแลนักเรียน'); a.push(['care', '🤝', 'ดูแลช่วยเหลือ'], ['hv', '🏡', 'เยี่ยมบ้าน'], ['asm', '💗', 'สุขภาพใจ'], ['clubs', '🎪', 'ชุมนุม']);
+  H('จัดการระบบ'); a.push(['students', '🎓', 'นักเรียน']); if (r === 'admin') a.push(['users', '👥', 'ผู้ใช้']); a.push(['setup', '⚙️', 'ตั้งค่า']);
+  if (isMgr()) a.push(['claims', '📥', 'คำขอคะแนน'], ['rules', '⚖️', 'เกณฑ์คะแนน']); a.push(['evals', '📝', 'ประเมินครู']);
   return a;
 }
 function renderShell() {
   $('#app').innerHTML = `<div class="layout"><aside class="side">
     <div class="brand"><div class="logo"></div><div><b>KW-care</b><small>${esc(S.boot.school)}</small></div></div>
-    ${navItems().map(n => `<button class="nav" data-nav="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('')}
+    ${navItems().map(n => n[0] === '#' ? `<div class="navh">${esc(n[2])}</div>` : `<button class="nav" data-nav="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('')}
     <div class="me"><b>${esc(S.me.name)}</b><br><small>${ROLE[S.me.role]}${S.me.homeroom ? ' · ที่ปรึกษา ' + esc(S.me.homeroom) : ''}</small><br>
     <button data-act="pw">เปลี่ยนรหัสผ่าน</button><button data-act="out">ออก</button></div></aside>
     <main class="main"><div class="topbar"><b>${esc(S.me.name)}</b><span><button data-act="pw">รหัสผ่าน</button> <button data-act="out">ออก</button></span></div>
@@ -612,6 +635,65 @@ function todayTable(list, showClass) {
 }
 async function pDash() {
   if (S.me.role === 'teacher') return pTeacherDash();
+  return pExecDash();
+}
+const pct1 = v => v == null ? '-' : (Math.round(v * 10) / 10) + '%';
+async function pExecDash() {
+  const c = S.ctx, B = S.boot, date = c.date || B.today, d = await call('execDash', { date: date }), adm = S.me.role === 'admin';
+  const a = d.att, rate = a && a.n ? (a.n - a.miss) * 100 / a.n : null, done = d.classes.filter(x => x.flag), notDone = d.classes.filter(x => !x.flag);
+  const truant = Array.from(new Set(d.today.filter(x => x.s === 'T').map(x => x.id))).length;
+  const pc = d.periodCheck, pcr = pc && pc.expected ? pc.done * 100 / pc.expected : null, isToday = date === B.today;
+  const S1 = d.subs, unassigned = S1.total - S1.assigned;
+  // สิ่งที่ควรรู้: เรียงจากเรื่องเร่งด่วนมากไปน้อย
+  const al = [];
+  if (unassigned > 0) al.push(['red', '🔁', `ยังไม่มีครูสอนแทน <b>${unassigned} คาบ</b>`, 'ครูลาแล้วยังไม่ได้จัดครูเข้าสอน', 'subs']);
+  if (truant) al.push(['red', '🏃', `นักเรียนหนีเรียน <b>${truant} คน</b>`, d.today.filter(x => x.s === 'T').slice(0, 4).map(x => x.name + ' (' + x.class + ')').join(', '), 'list']);
+  if (d.exits.out) al.push(['amb', '🚪', `นักเรียนออกนอกโรงเรียน ยังไม่กลับ <b>${d.exits.out} คน</b>`, 'จากทั้งหมด ' + d.exits.n + ' คนที่ขอออกวันนี้', 'exit']);
+  if (notDone.length && done.length + notDone.length && (date < B.today || d.now >= '09:00')) al.push(['amb', '📋', `ยังไม่เช็คชื่อเช้า <b>${notDone.length} ห้อง</b>`, notDone.map(x => x.class).join(', '), 'rooms']);
+  if (pc && pc.expected && pc.expected - pc.done > 0) al.push(['amb', '🧑‍🏫', `คาบที่ครูยังไม่เช็คชื่อ <b>${pc.expected - pc.done} คาบ</b>`, pc.missing.slice(0, 4).map(x => x.name + ' ' + x.n + ' คาบ').join(', '), 'teachers']);
+  if (d.care.noCase) al.push(['amb', '🤝', `นักเรียนกลุ่มมีปัญหาที่ยังไม่มีบันทึกช่วยเหลือ <b>${d.care.noCase} คน</b>`, 'จากการคัดกรอง ' + d.care.problem + ' คนที่อยู่กลุ่มมีปัญหา', 'care']);
+  if (d.showPhq && d.care.phq) al.push(['amb', '💗', `นักเรียนมีภาวะซึมเศร้าระดับที่ต้องดูแล <b>${d.care.phq} คน</b>`, 'จากแบบประเมินที่นักเรียนทำ ควรให้ครูแนะแนวติดตาม', 'asm']);
+  if (d.pending) al.push(['sky', '📥', `คำขอคะแนนพฤติกรรมรอตรวจ <b>${d.pending} รายการ</b>`, '', 'claims']);
+  const tr = d.trend.filter(x => x.rate != null), mx = 100, mn = Math.max(0, Math.min(80, ...tr.map(x => x.rate)) - 5);
+  const bar = (v, col) => `<div class="xbar"><i style="width:${Math.max(0, Math.min(100, v || 0))}%;background:${col}"></i></div>`;
+  const P = d.progress, pr = (lbl, v, n, nav) => `<div class="xpr" data-nav="${nav}"><span>${lbl}</span>${bar(n ? v * 100 / n : 0, '#6366f1')}<b>${n ? Math.round(v * 100 / n) : 0}%</b><small>${v}/${n} คน</small></div>`;
+  const greet = rate == null ? (isToday ? 'วันนี้ยังไม่มีการเช็คชื่อเช้า' : 'วันนี้ไม่มีการเช็คชื่อ') : `นักเรียนมาเรียน ${pct1(rate)}` + (d.leaves.length ? ` · ครูลา ${d.leaves.length} คน` + (S1.total ? (unassigned ? ` (ยังไม่มีคนสอนแทน ${unassigned} คาบ)` : ' (จัดสอนแทนครบแล้ว)') : '') : ' · วันนี้ไม่มีครูลา') + (al.length ? ` · มีเรื่องควรรู้ ${al.length} เรื่อง` : ' · เรียบร้อยดี');
+  $('#main').innerHTML = `
+  <div class="hello xhello"><div><h2>สวัสดีค่ะ ${esc(S.me.name)} 👋</h2><p>${thDate(date)}${isToday ? ' · ข้อมูลล่าสุด ' + d.now + ' น.' : ''}</p><p class="xsum">${esc(greet)}</p></div>
+    <label class="xdate">ดูวันอื่น<input type="date" id="xd" value="${date}" max="${B.today}"></label></div>
+  <div class="card xal"><h3>📌 สิ่งที่ควรรู้${isToday ? 'วันนี้' : ''}</h3>${al.length ? al.map(x => `<button class="xi ${x[0]}" data-xa="${x[4]}"><span class="xic">${x[1]}</span><span class="xt">${x[2]}${x[3] ? `<small>${esc(x[3])}</small>` : ''}</span><span class="xgo">ดู ›</span></button>`).join('') : '<div class="xok">✅ เรียบร้อยดี ไม่มีเรื่องที่ต้องดูแลเป็นพิเศษ</div>'}</div>
+  <div class="grid g4 xk" style="margin-top:14px">
+    <div class="card xkc" data-xa="list"><div class="ring" style="--p:${rate == null ? 0 : rate};--c:${rate == null ? '#cbd5e1' : rate >= 95 ? '#10b981' : rate >= 90 ? '#f59e0b' : '#ef4444'}"><b>${rate == null ? '-' : Math.round(rate)}<small>%</small></b></div><div><small>มาเรียนวันนี้</small><b>${a ? (a.n - a.miss) + ' / ' + a.n : '-'}</b><span>เช็คชื่อแล้ว ${done.length}/${d.classes.length} ห้อง</span></div></div>
+    <div class="card xkc" data-xa="list"><div class="xbig red">${a ? a.miss : 0}</div><div><small>ไม่ได้มาเรียน</small><span>ขาด ${a ? a.A : 0} · ลาป่วย ${a ? a.L : 0} · ลากิจ ${a ? a.K : 0}<br>หนี ${a ? a.T : 0} · มาสาย ${a ? a.S : 0}</span></div></div>
+    <div class="card xkc" data-xa="subs"><div class="xbig ${d.leaves.length ? 'amb' : 'grn'}">${d.leaves.length}</div><div><small>ครูลา/ไปราชการ</small><span>${S1.total ? 'สอนแทน ' + S1.assigned + '/' + S1.total + ' คาบ' : 'ไม่มีคาบที่ต้องสอนแทน'}</span></div></div>
+    <div class="card xkc" data-xa="teachers"><div class="xbig ${pcr == null ? '' : pcr >= 90 ? 'grn' : pcr >= 70 ? 'amb' : 'red'}">${pcr == null ? '-' : Math.round(pcr) + '%'}</div><div><small>ครูเช็คชื่อรายคาบ</small><span>${pc && pc.expected ? pc.done + '/' + pc.expected + ' คาบที่เริ่มแล้ว' : 'ยังไม่ถึงเวลาเรียน'}</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>การมาเรียน 10 วันล่าสุด</h3>${tr.length ? `<div class="xch">${tr.map(x => `<div class="xcol ${x.date === date ? 'on' : ''}" title="${esc(thDate(x.date))} ${pct1(x.rate)}"><b>${Math.round(x.rate)}</b><i style="height:${Math.max(4, (x.rate - mn) * 100 / (mx - mn))}%;background:${x.rate >= 95 ? '#10b981' : x.rate >= 90 ? '#f59e0b' : '#ef4444'}"></i><small>${+x.date.slice(8)}/${+x.date.slice(5, 7)}</small></div>`).join('')}</div><p class="xnote">🟢 95% ขึ้นไป · 🟠 90–95% · 🔴 ต่ำกว่า 90%</p>` : '<div class="empty">ยังไม่มีข้อมูล</div>'}</div>
+    <div class="card"><h3>มาเรียนวันนี้ แยกตามระดับชั้น</h3>${d.levels.length ? d.levels.map(l => `<div class="xlv"><span>${l.level}</span>${bar(l.rate, l.rate >= 95 ? '#10b981' : l.rate >= 90 ? '#f59e0b' : '#ef4444')}<b>${pct1(l.rate)}</b></div>`).join('') : '<div class="empty">ยังไม่มีการเช็คชื่อเช้า</div>'}</div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>ครูลา / ไปราชการ ${isToday ? 'วันนี้' : ''}</h3>${d.leaves.length ? `<div class="xlist">${d.leaves.map(l => `<div><b>${esc(l.name)}</b><span class="badge amb">${esc(l.type)}</span><small>${l.full ? 'ทั้งวัน' : 'คาบ ' + esc(l.periods)}${l.note ? ' · ' + esc(l.note) : ''}</small></div>`).join('')}</div>` : '<div class="empty">ไม่มีครูลา 🎉</div>'}</div>
+    <div class="card"><h3>งานดูแลนักเรียน (ภาคเรียน ${esc(P.term)})</h3>
+      ${pr('เยี่ยมบ้านแล้ว', P.hv, P.n, 'hv')}${pr('ทำแบบประเมิน SDQ', P.sdq, P.n, 'asm')}${pr('ทำแบบประเมิน EQ', P.eq, P.n, 'asm')}
+      <div class="xcare" data-nav="care"><span><b>${d.care.problem}</b> กลุ่มมีปัญหา</span><span><b>${d.care.risk}</b> กลุ่มเสี่ยง</span><span><b>${d.care.n - d.care.problem - d.care.risk}</b> ปกติ</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px" id="xlist">
+    <div class="card"><h3>ไม่ได้มาเรียน${isToday ? 'วันนี้' : ''}</h3>${d.today.length ? todayTable(d.today, true) : '<div class="empty">ยังไม่มีข้อมูล หรือทุกคนมาเรียน 🎉</div>'}</div>
+    <div class="card"><h3>นักเรียนที่ควรติดตาม</h3><small style="color:var(--mut)">ขาด/หนี ≥ ${d.riskRule.absent} ครั้ง หรือถูกหักความประพฤติ ≥ ${d.riskRule.bad} คะแนน ใน 30 วัน</small>
+    ${d.risk.length ? `<table><tbody>${d.risk.map(x => `<tr class="click" data-prof="${esc(x.id)}"><td>${esc(x.name)}<br><small style="color:var(--mut)">${esc(x.class)}</small></td><td class="num">ขาด/หนี ${x.absent}<br><small>หัก ${x.bad}</small></td></tr>`).join('')}</tbody></table>` : '<div class="empty">ไม่มี 🎉</div>'}</div>
+  </div>
+  <div class="card" style="margin-top:14px" id="xrooms"><h3>สถานะเช็คชื่อเช้าแต่ละห้อง</h3>
+    <div class="chips">${d.classes.map(x => `<button class="chip ${x.flag ? 'done' : 'wait'}" ${adm ? `data-go="check" data-class="${esc(x.class)}" data-type="flag"` : 'style="cursor:default"'}><b>${esc(x.class)}${x.flag ? ' ✓' : ''}</b><small>${x.flag ? 'ขาด/ลา ' + (x.flag.A + x.flag.L + (x.flag.K || 0) + x.flag.T) + ' คน' : 'ยังไม่เช็ค'}</small></button>`).join('')}</div></div>`;
+  $('#xd').onchange = e => { c.date = e.target.value || B.today; run(pExecDash, 'bar'); };
+  document.querySelectorAll('[data-xa]').forEach(b => b.onclick = () => {
+    const k = b.dataset.xa;
+    if (k === 'list') return $('#xlist').scrollIntoView({ behavior: 'smooth' });
+    if (k === 'rooms') return $('#xrooms').scrollIntoView({ behavior: 'smooth' });
+    go(k);
+  });
+}
+async function pDashOld() {
   const d = await call('dash', {});
   const done = d.classes.filter(c => c.flag);
   const tot = done.reduce((a, c) => a + c.total, 0);
@@ -1924,6 +2006,10 @@ function MOCK(a, p) {
     case 'clubAttSummary': return ok({ club: { id: p.id, name: 'ชุมนุมตัวอย่าง' }, sessions: 3, list: MK.students.slice(0, 4).map((s, i) => ({ id: s.id, name: s.prefix + s.name, class: s.class, absent: i, late: 0, leave: 0, came: 3 - i })) });
     case 'yearClose': { let up = 0, gr = 0; st.forEach(s => { const t = p.map[s.class]; if (!t || t === 'คงเดิม') return; if (t === 'จบการศึกษา') gr++; else up++; }); return ok({ promoted: up, graduated: gr, cleared: [], backup: '' }); }
     case 'yearPlan': { const cnt = {}; st.forEach(s => cnt[s.class] = (cnt[s.class] || 0) + 1); const hc = ['ม.1/4']; return ok({ homeClasses: hc, rows: Object.keys(cnt).sort().map(c => { const m = /^ม\.(\d)\/(.+)$/.exec(c); return { from: c, n: cnt[c], home: hc.includes(c), to: +m[1] >= 6 ? 'จบการศึกษา' : 'ม.' + (+m[1] + 1) + '/' + m[2] }; }) }); }
+    case 'execDash': { const b = MOCK('dash', p).data, n = b.total, tr = []; for (let i = 9; i >= 0; i--) { const dd = MK.addDays(MK.today, -i), w = new Date(dd + 'T12:00:00').getDay(); if (w > 0 && w < 6) tr.push({ date: dd, rate: 91 + ((i * 37) % 8) + (i % 3) * .4, classes: 15 }); }
+      return ok(Object.assign(b, { now: '10:35', att: { n: n, miss: 17, A: 6, L: 5, K: 3, S: 9, T: 3, E: 2, classes: 13 }, trend: tr, levels: [1, 2, 3, 4, 5, 6].map(l => ({ level: 'ม.' + l, rate: 89 + l * 1.6 })),
+        periodCheck: { expected: 58, done: 51, missing: [{ name: 'ครูตัวอย่าง ใจดี', n: 3 }, { name: 'ครูสมศรี มีสุข', n: 2 }] }, leaves: [{ name: 'ครูกมลศักดิ์ ประวันเน', type: 'ไปราชการ', full: true, periods: '', note: 'ประชุมที่เขต' }, { name: 'ครูสาริศา ภูจอม', type: 'ลาป่วย', full: false, periods: '1,2,3', note: '' }],
+        subs: { total: 6, assigned: 5, approved: 5 }, exits: { n: 3, out: 1 }, beh: { good: 12, bad: 4 }, care: { n: n, problem: 23, risk: 96, noCase: 8, phq: 4 }, showPhq: true, progress: { term: '2/2569', round: '2569-2', hv: Math.round(n * .62), sdq: Math.round(n * .81), eq: Math.round(n * .74), n: n } })); }
     case 'studentRenumber': return ok({ changed: 12, classes: 1 });
     case 'studentMove': { const mv = []; (p.ids || []).forEach(id => { const s = by[id]; if (s && s.class !== p.class) { mv.push({ id: id, name: full(s), from: s.class, to: p.class, no: +p.no || 40 }); s.class = p.class; } }); return mv.length ? ok({ moved: mv }) : err('ไม่มีนักเรียนที่ต้องย้าย'); }
     case 'backupRun': return ok({ backup: 'KW-care demo' });
